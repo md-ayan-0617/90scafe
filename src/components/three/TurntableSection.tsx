@@ -1,6 +1,8 @@
 import React, { Suspense, lazy, useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { Disc3 } from 'lucide-react';
+import { TURNTABLE_TRACKS } from '../../data/cafeData';
 import styles from './TurntableSection.module.css';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -15,7 +17,7 @@ const TurntableFallback: React.FC = () => (
       <circle cx="96" cy="80" r="32" fill="none" stroke="#2A2825" strokeWidth="1" />
       <circle cx="96" cy="80" r="16" fill="#D93829" />
       <circle cx="96" cy="80" r="3" fill="#F2EFE9" />
-      <line x1="184" y1="36" x2="132" y2="92" stroke="#E5E1D8" strokeWidth="4" strokeLinecap="round" />
+      <path d="M184 36 Q168 62 134 92" stroke="#E5E1D8" strokeWidth="4" strokeLinecap="round" fill="none" />
       <circle cx="184" cy="36" r="10" fill="#2A2826" stroke="#F2EFE9" strokeWidth="2" />
     </svg>
     <div style={{ fontFamily: 'var(--font-mono)', fontSize: '0.75rem' }}>
@@ -29,17 +31,23 @@ export const TurntableSection: React.FC = () => {
   const shellRef = useRef<HTMLDivElement>(null);
   const scrollProgress = useRef(0);
   const pointer = useRef({ x: 0, y: 0 });
-  const [shouldRender3D, setShouldRender3D] = useState(false);
-  const [isMobile, setIsMobile] = useState(false);
+
+  const [hasEntered, setHasEntered] = useState(false);
+  const [isInView, setIsInView] = useState(true);
+  const [plinthFinish, setPlinthFinish] = useState<'walnut' | 'black'>('walnut');
+  const [rpm, setRpm] = useState<33 | 45>(33);
+  const [trackIndex, setTrackIndex] = useState(0);
+
+  const activeTrack = TURNTABLE_TRACKS[trackIndex] ?? TURNTABLE_TRACKS[0];
 
   useEffect(() => {
-    setIsMobile(window.innerWidth < 640);
-
     const observer = new IntersectionObserver(
       (entries) => {
-        if (entries[0]?.isIntersecting) {
-          setShouldRender3D(true);
-          observer.disconnect();
+        const entry = entries[0];
+        if (!entry) return;
+        setIsInView(entry.isIntersecting);
+        if (entry.isIntersecting) {
+          setHasEntered(true);
         }
       },
       { rootMargin: '250px' }
@@ -76,7 +84,7 @@ export const TurntableSection: React.FC = () => {
   };
 
   return (
-    <section ref={sectionRef} className={styles.section} aria-label="3D Turntable Deck">
+    <section ref={sectionRef} className={styles.section} aria-label="Studio 3D Analog Turntable">
       <div className="container">
         <div className={styles.grid}>
           <div>
@@ -87,25 +95,70 @@ export const TurntableSection: React.FC = () => {
               TILT THE DECK.
             </h2>
             <p className={styles.desc}>
-              Move your cursor over the walnut plinth or scroll past to lower the stylus onto our
-              custom Malgudi Red 12-inch pressing and lift the record layers in 3D space.
+              Scroll to swing the S-shaped brushed chrome tonearm onto the micro-grooved 12-inch
+              pressing. Click the deck controls below to swap speed, plinth finish, or vinyl track.
             </p>
+
+            {/* Compact 3-Track Selector */}
+            <div className={styles.trackSelector} role="radiogroup" aria-label="Select vinyl track">
+              {TURNTABLE_TRACKS.map((tr, idx) => (
+                <button
+                  key={tr.id}
+                  type="button"
+                  onClick={() => setTrackIndex(idx)}
+                  className={`${styles.trackBtn} ${
+                    idx === trackIndex ? styles.trackBtnActive : ''
+                  }`}
+                >
+                  <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.45rem' }}>
+                    <Disc3 size={14} color={idx === trackIndex ? '#E59A3C' : 'currentColor'} />
+                    {tr.shortNo}: {tr.title}
+                  </span>
+                  <span style={{ opacity: 0.75 }}>{tr.pairing}</span>
+                </button>
+              ))}
+            </div>
+
+            {/* Interactive Deck Controls */}
             <div className={styles.specs}>
-              <div className={styles.specBox}>
-                <div className={styles.specLabel}>PLINTH FINISH</div>
-                <div className={styles.specVal}>WALNUT WOOD #6E4730</div>
-              </div>
+              <button
+                type="button"
+                className={`${styles.specBox} ${styles.specInteractive}`}
+                onClick={() => setPlinthFinish((p) => (p === 'walnut' ? 'black' : 'walnut'))}
+                title="Click to toggle plinth finish"
+              >
+                <div className={styles.specLabel}>
+                  <span>PLINTH FINISH</span>
+                  <span className={styles.toggleHint}>[SWAP]</span>
+                </div>
+                <div className={styles.specVal}>
+                  {plinthFinish === 'walnut' ? 'WALNUT WOOD #6E4730' : 'MATTE STAGE BLACK'}
+                </div>
+              </button>
+
               <div className={styles.specBox}>
                 <div className={styles.specLabel}>CENTER LABEL</div>
                 <div className={styles.specVal}>THE 90&apos;S CAFE — SIDE A</div>
               </div>
-              <div className={styles.specBox}>
-                <div className={styles.specLabel}>PLAYBACK SPEED</div>
-                <div className={styles.specVal}>33 ⅓ RPM STEREO</div>
-              </div>
+
+              <button
+                type="button"
+                className={`${styles.specBox} ${styles.specInteractive}`}
+                onClick={() => setRpm((r) => (r === 33 ? 45 : 33))}
+                title="Click to toggle 33⅓ or 45 RPM speed"
+              >
+                <div className={styles.specLabel}>
+                  <span>PLAYBACK SPEED</span>
+                  <span className={styles.toggleHint}>[TOGGLE]</span>
+                </div>
+                <div className={styles.specVal}>
+                  {rpm === 33 ? '33 ⅓ RPM STEREO' : '45 RPM SINGLE'}
+                </div>
+              </button>
+
               <div className={styles.specBox}>
                 <div className={styles.specLabel}>ACCOMPANIMENT</div>
-                <div className={styles.specVal}>ESPRESSO AFFOGATO</div>
+                <div className={styles.specVal}>{activeTrack.pairing}</div>
               </div>
             </div>
           </div>
@@ -119,17 +172,32 @@ export const TurntableSection: React.FC = () => {
             }}
           >
             <div className={styles.hud}>
-              <span>3D TURNTABLE • SIDE A</span>
+              <span>STUDIO 3D TURNTABLE • {activeTrack.shortNo}</span>
               <span>SCROLL + MOVE POINTER</span>
             </div>
 
-            {shouldRender3D && !isMobile ? (
+            {hasEntered ? (
               <Suspense fallback={<TurntableFallback />}>
-                <TurntableCanvas scrollProgress={scrollProgress} pointer={pointer} />
+                <TurntableCanvas
+                  scrollProgress={scrollProgress}
+                  pointer={pointer}
+                  plinthFinish={plinthFinish}
+                  rpm={rpm}
+                  activeTrack={activeTrack}
+                  isInView={isInView}
+                />
               </Suspense>
             ) : (
               <TurntableFallback />
             )}
+
+            <div className={styles.hudBottom}>
+              <div className={styles.ledBadge}>
+                <span className={styles.ledDot} />
+                <span>POWER ON • {rpm === 33 ? '33⅓' : '45'} RPM</span>
+              </div>
+              <span style={{ opacity: 0.8 }}>{activeTrack.title}</span>
+            </div>
           </div>
         </div>
       </div>

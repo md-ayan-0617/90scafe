@@ -9,7 +9,7 @@
 .grid {
   display: grid;
   grid-template-columns: 1fr 1.25fr;
-  gap: 2.5rem;
+  gap: 2.25rem;
   align-items: center;
 }
 
@@ -32,11 +32,49 @@
 }
 
 .desc {
-  font-size: 0.98rem;
+  font-size: 0.96rem;
   color: var(--text-secondary);
   line-height: 1.65;
-  margin-bottom: 1.4rem;
-  max-width: 44ch;
+  margin-bottom: 1.25rem;
+  max-width: 46ch;
+}
+
+/* Compact Track Selector */
+.trackSelector {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  margin-bottom: 1.15rem;
+}
+
+.trackBtn {
+  width: 100%;
+  min-height: 44px;
+  padding: 0.55rem 0.85rem;
+  border: 2px solid var(--border-ink);
+  background: var(--bg-card);
+  color: var(--text-primary);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  text-align: left;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.15s ease, background 0.2s ease, color 0.2s ease;
+}
+
+.trackBtn:hover {
+  transform: translateX(3px);
+}
+
+.trackBtnActive {
+  background: #141414;
+  color: #f2efe9;
+  border-color: #141414;
+  box-shadow: 3px 3px 0 var(--malgudi-red);
 }
 
 .specs {
@@ -49,29 +87,51 @@
   border: 2px solid var(--border-ink);
   background: var(--bg-card);
   padding: 0.75rem;
+  text-align: left;
+}
+
+.specInteractive {
+  cursor: pointer;
+  min-height: 44px;
+  transition: border-color 0.2s ease, transform 0.15s ease;
+}
+
+.specInteractive:hover {
+  border-color: var(--malgudi-red);
+  transform: translate(-1px, -1px);
 }
 
 .specLabel {
   font-family: var(--font-mono);
-  font-size: 0.66rem;
+  font-size: 0.64rem;
   color: var(--text-secondary);
   letter-spacing: 0.08em;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
 }
 
 .specVal {
   font-family: var(--font-mono);
-  font-size: 0.85rem;
+  font-size: 0.82rem;
   font-weight: 700;
-  margin-top: 0.2rem;
+  margin-top: 0.22rem;
+  color: var(--text-primary);
+}
+
+.toggleHint {
+  color: var(--accent-red);
+  font-weight: 700;
 }
 
 .canvasShell {
-  height: clamp(320px, 44vw, 480px);
-  border: 3px solid var(--border-ink);
+  height: 520px;
+  border: 4px solid #141414;
   box-shadow: var(--shadow-ink);
-  background: radial-gradient(circle at 50% 35%, #2a2520 0%, #111111 85%);
+  background: radial-gradient(circle at 50% 35%, #2b2520 0%, #100f0e 85%);
   position: relative;
   overflow: hidden;
+  touch-action: pan-y;
 }
 
 .hud {
@@ -81,11 +141,47 @@
   right: 0.85rem;
   display: flex;
   justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.45rem;
   font-family: var(--font-mono);
   font-size: 0.68rem;
   color: #e59a3c;
   pointer-events: none;
   z-index: 4;
+}
+
+.hudBottom {
+  position: absolute;
+  bottom: 0.85rem;
+  left: 0.85rem;
+  right: 0.85rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  color: #f2efe9;
+  pointer-events: none;
+  z-index: 4;
+}
+
+.ledBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  background: rgba(17, 17, 17, 0.85);
+  border: 1px solid rgba(255, 184, 0, 0.5);
+  padding: 0.25rem 0.55rem;
+}
+
+.ledDot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #ffb800;
+  box-shadow: 0 0 8px #ffb800;
 }
 
 .fallbackBox {
@@ -103,6 +199,9 @@
 @media (max-width: 1023px) {
   .grid {
     grid-template-columns: 1fr;
+  }
+  .canvasShell {
+    height: 380px;
   }
 }
 

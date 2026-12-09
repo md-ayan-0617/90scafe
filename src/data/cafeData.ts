@@ -383,6 +383,163 @@ export const VINYL_WALL_TILES: WallTile[] = [
     accentColor: '#111111',
     motif: 'walkman',
   },
+
+  // Extended Columns 9–12 for Pinned Horizontal Scroll Track
+  // Row 1 (frame, vinyl, frame, vinyl)
+  {
+    id: 'tile-25',
+    row: 1,
+    col: 9,
+    kind: 'frame',
+    title: 'COLD BREW TONIC',
+    subtitle: '18-Hr Chikmagalur Steep',
+    year: '90S',
+    labelColor: '#6E4730',
+    accentColor: '#E59A3C',
+    photoSrc: '/images/cold-brew-tonic.jpg',
+    motif: 'radio',
+  },
+  {
+    id: 'tile-26',
+    row: 1,
+    col: 10,
+    kind: 'vinyl',
+    title: 'LUCKY ALI — SUNOH',
+    subtitle: 'Acoustic Monsoon Pressing',
+    year: '1996',
+    labelColor: '#1E5641',
+    accentColor: '#F2EFE9',
+    motif: 'guitar',
+  },
+  {
+    id: 'tile-27',
+    row: 1,
+    col: 11,
+    kind: 'frame',
+    title: 'VEGAN BUDDHA BOWL',
+    subtitle: 'Quinoa, Avocado & Tahini',
+    year: 'VEGAN',
+    labelColor: '#1E5641',
+    accentColor: '#F2EFE9',
+    photoSrc: '/images/vegan-bowl.jpg',
+    motif: 'kite',
+  },
+  {
+    id: 'tile-28',
+    row: 1,
+    col: 12,
+    kind: 'vinyl',
+    title: 'EUPHORIA — DHOOM',
+    subtitle: '1998 Indipop Collector LP',
+    year: '1998',
+    labelColor: '#D93829',
+    accentColor: '#F2EFE9',
+    motif: 'stage',
+  },
+
+  // Row 2 (vinyl, frame, vinyl, frame)
+  {
+    id: 'tile-29',
+    row: 2,
+    col: 9,
+    kind: 'vinyl',
+    title: 'TAAL — MONSOON LP',
+    subtitle: 'Stereo Cassette Remaster',
+    year: '1999',
+    labelColor: '#2563EB',
+    accentColor: '#F2EFE9',
+    motif: 'cassette',
+  },
+  {
+    id: 'tile-30',
+    row: 2,
+    col: 10,
+    kind: 'frame',
+    title: 'PESTO PENNE PASTA',
+    subtitle: 'Walnut Basil & Garlic Toast',
+    year: '90S',
+    labelColor: '#1E5641',
+    accentColor: '#E59A3C',
+    photoSrc: '/images/pesto-pasta.jpg',
+    motif: 'mic',
+  },
+  {
+    id: 'tile-31',
+    row: 2,
+    col: 11,
+    kind: 'vinyl',
+    title: 'MALGUDI — SIDE B',
+    subtitle: 'Doordarshan Evening Theme',
+    year: '1988',
+    labelColor: '#E59A3C',
+    accentColor: '#181818',
+    motif: 'station',
+  },
+  {
+    id: 'tile-32',
+    row: 2,
+    col: 12,
+    kind: 'frame',
+    title: 'PERI-PERI FRIES',
+    subtitle: 'Match Night Nacho Platter',
+    year: '90S',
+    labelColor: '#D93829',
+    accentColor: '#F2EFE9',
+    photoSrc: '/images/peri-peri-fries.jpg',
+    motif: 'tv',
+  },
+
+  // Row 3 (frame, vinyl, frame, vinyl)
+  {
+    id: 'tile-33',
+    row: 3,
+    col: 9,
+    kind: 'frame',
+    title: 'OAT HAZELNUT AFFOGATO',
+    subtitle: '100% Plant-Based Gelato',
+    year: 'VEGAN',
+    labelColor: '#1E5641',
+    accentColor: '#F2EFE9',
+    photoSrc: '/images/vegan-affogato.jpg',
+    motif: 'camera',
+  },
+  {
+    id: 'tile-34',
+    row: 3,
+    col: 10,
+    kind: 'vinyl',
+    title: 'STRINGS — DUUR LP',
+    subtitle: 'Unplugged Guitar Sessions',
+    year: '2000',
+    labelColor: '#8B5233',
+    accentColor: '#F2EFE9',
+    motif: 'guitar',
+  },
+  {
+    id: 'tile-35',
+    row: 3,
+    col: 11,
+    kind: 'frame',
+    title: 'BISCOFF THICK SHAKE',
+    subtitle: 'Caramelized Cocoa Pour',
+    year: '90S',
+    labelColor: '#6E4730',
+    accentColor: '#E59A3C',
+    photoSrc: '/images/biscoff-shake.jpg',
+    motif: 'walkman',
+  },
+  {
+    id: 'tile-36',
+    row: 3,
+    col: 12,
+    kind: 'vinyl',
+    title: 'BHILAI LATE NIGHT',
+    subtitle: 'Track-Light Acoustic Dub',
+    year: '1999',
+    labelColor: '#D93829',
+    accentColor: '#EFECE4',
+    motif: 'tape',
+  },
 ];
 
 export interface MenuItem {
@@ -1152,6 +1309,34 @@ export const GUEST_REVIEWS: GuestReview[] = [
       'Match screening nights here are unmatched. Crisp projector, roaring crowd for every sixer, and hot Peri-Peri Cheese Fries delivered straight to our booth.',
     ordered: 'Peri-Peri Cheese Fries + Biscoff Thick Shake',
     date: 'DINER REVIEW 06',
+  },
+];
+
+export interface TurntableTrack {
+  id: string;
+  shortNo: string;
+  title: string;
+  pairing: string;
+}
+
+export const TURNTABLE_TRACKS: TurntableTrack[] = [
+  {
+    id: 'tt-01',
+    shortNo: 'TRACK 01',
+    title: 'MALGUDI MORNINGS',
+    pairing: 'ESPRESSO AFFOGATO',
+  },
+  {
+    id: 'tt-02',
+    shortNo: 'TRACK 02',
+    title: 'RAINY CHAI & ACOUSTICS',
+    pairing: 'BOMBAY MASALA CHAI',
+  },
+  {
+    id: 'tt-03',
+    shortNo: 'TRACK 03',
+    title: '90S BOLLYWOOD UNPLUGGED',
+    pairing: 'LOADED GARLIC BREAD',
   },
 ];
 

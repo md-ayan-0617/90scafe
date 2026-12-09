@@ -42,7 +42,7 @@
   border: 2.5px solid var(--border-ink);
   box-shadow: var(--shadow-ink);
   cursor: pointer;
-  transition: transform 0.15s ease, background 0.2s ease;
+  transition: transform 0.15s ease, background 0.2s ease, color 0.2s ease;
 }
 
 .togglePhotoBtn:hover {
@@ -53,9 +53,9 @@
 
 .muralFrame {
   position: relative;
-  border: 3px solid var(--border-ink);
+  border: 4px solid #141414;
   background: #f2efe9;
-  color: #181818;
+  color: #141414;
   box-shadow: var(--shadow-ink);
   overflow: hidden;
 }
@@ -71,12 +71,33 @@
   width: 100%;
   aspect-ratio: 16 / 9;
   background: #141414;
+  overflow: hidden;
 }
 
 .photoImg {
   width: 100%;
   height: 100%;
   object-fit: cover;
+}
+
+/* Photocopy scanline wipe bar */
+.scanlineWipe {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 14px;
+  background: linear-gradient(
+    180deg,
+    transparent 0%,
+    rgba(217, 56, 41, 0.85) 45%,
+    rgba(242, 239, 233, 0.95) 55%,
+    transparent 100%
+  );
+  box-shadow: 0 0 24px rgba(217, 56, 41, 0.75);
+  pointer-events: none;
+  z-index: 4;
+  opacity: 0;
 }
 
 .photoCaption {
@@ -92,6 +113,47 @@
   font-family: var(--font-mono);
   font-size: clamp(0.6rem, 1.8vw, 0.72rem);
   border: 1.5px solid #f2efe9;
+  z-index: 3;
+}
+
+.storyGrid {
+  padding-block: clamp(1.75rem, 3.5vw, 2.75rem);
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.25rem;
+}
+
+.storyCard {
+  padding: 1.25rem;
+}
+
+.storyKickerRed {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--accent-red);
+  margin-bottom: 0.35rem;
+}
+
+.storyKickerGreen {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--accent-green);
+  margin-bottom: 0.35rem;
+}
+
+.storyTitle {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 900;
+  margin-bottom: 0.45rem;
+}
+
+.storyText {
+  font-size: 0.92rem;
+  color: var(--text-secondary);
+  line-height: 1.6;
 }
 
 /* Bench & Quilted Saddle Leather Strip matching the photo bottom */
