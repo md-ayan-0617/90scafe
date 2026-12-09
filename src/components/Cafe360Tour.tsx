@@ -1,12 +1,12 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { Canvas, useFrame, useThree } from '@react-three/fiber';
-import { OrbitControls } from '@react-three/drei';
+import { Html, OrbitControls } from '@react-three/drei';
 import type { OrbitControls as OrbitControlsImpl } from 'three-stdlib';
 import * as THREE from 'three';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { Compass, Eye, RefreshCw } from 'lucide-react';
-import { PANORAMA_VIEWS, type PanoramaView } from '../data/cafeData';
+import { Compass, Eye, Navigation, RefreshCw } from 'lucide-react';
+import { CAFE_INFO, PANORAMA_VIEWS, type PanoramaView } from '../data/cafeData';
 import styles from './Cafe360Tour.module.css';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -30,8 +30,8 @@ const PanoramaSphereScene: React.FC<SphereSceneProps> = ({
   const controlsRef = useRef<OrbitControlsImpl | null>(null);
   const [texture, setTexture] = useState<THREE.Texture | null>(null);
   const lastScrollAngleRef = useRef(0);
+  const isUserDraggingRef = useRef(false);
 
-  // Load equirectangular texture with CORS + fallback error handler
   useEffect(() => {
     let active = true;
     const loader = new THREE.TextureLoader();
@@ -70,7 +70,6 @@ const PanoramaSphereScene: React.FC<SphereSceneProps> = ({
     };
   }, [texture]);
 
-  // Reset initial heading when switching between View A and View B
   useEffect(() => {
     const initialRad = THREE.MathUtils.degToRad(view.heading);
     lastScrollAngleRef.current = scrollProgressRef.current * Math.PI * 2;
@@ -78,40 +77,37 @@ const PanoramaSphereScene: React.FC<SphereSceneProps> = ({
       controlsRef.current.setAzimuthalAngle(-initialRad);
       controlsRef.current.update();
     } else {
-      camera.rotation.y = initialRad;
+      camera.rotation.y = -initialRad;
     }
   }, [view.id, view.heading, camera, scrollProgressRef]);
 
-  useFrame(() => {
+  useFrame((_, rawDelta) => {
+    const deltaTime = Math.min(rawDelta, 0.05);
     const targetScrollAngle = scrollProgressRef.current * Math.PI * 2;
-    const delta = targetScrollAngle - lastScrollAngleRef.current;
+    const scrollDelta = targetScrollAngle - lastScrollAngleRef.current;
 
-    if (Math.abs(delta) > 0.0001) {
+    // Strict Left-to-Right (L -> R) pan:
+    // Idle auto-drift (+0.08 rad/s visual L->R) + GSAP ScrollTrigger 360deg L->R sweep
+    const autoDrift = isUserDraggingRef.current ? 0 : deltaTime * 0.08;
+    const totalStep = scrollDelta + autoDrift;
+
+    if (Math.abs(totalStep) > 0.00001) {
       if (controlsRef.current) {
         const currentAzimuth = controlsRef.current.getAzimuthalAngle();
-        controlsRef.current.setAzimuthalAngle(currentAzimuth - delta);
+        controlsRef.current.setAzimuthalAngle(currentAzimuth - totalStep);
         controlsRef.current.update();
       } else {
-        camera.rotation.y += delta;
+        camera.rotation.y -= totalStep;
       }
       lastScrollAngleRef.current = targetScrollAngle;
     }
 
-    // Update live HUD azimuth readout without triggering React re-renders
     if (angleTextRef.current) {
       const azimuth = controlsRef.current
         ? -controlsRef.current.getAzimuthalAngle()
-        : camera.rotation.y;
+        : -camera.rotation.y;
       const deg = ((Math.round(THREE.MathUtils.radToDeg(azimuth)) % 360) + 360) % 360;
-      const cardinal =
-        deg >= 315 || deg < 45
-          ? 'N'
-          : deg >= 45 && deg < 135
-            ? 'E'
-            : deg >= 135 && deg < 225
-              ? 'S'
-              : 'W';
-      angleTextRef.current.textContent = `ANGLE: ${String(deg).padStart(3, '0')}° ${cardinal} • BHILAI`;
+      angleTextRef.current.textContent = `PAN: L → R • ${String(deg).padStart(3, '0')}° • 21.2094° N, 81.3260° E`;
     }
   });
 
@@ -124,6 +120,12 @@ const PanoramaSphereScene: React.FC<SphereSceneProps> = ({
         enableDamping
         dampingFactor={0.07}
         rotateSpeed={-0.45}
+        onStart={() => {
+          isUserDraggingRef.current = true;
+        }}
+        onEnd={() => {
+          isUserDraggingRef.current = false;
+        }}
       />
       {texture && (
         <mesh scale={[-1, 1, 1]}>
@@ -131,6 +133,17 @@ const PanoramaSphereScene: React.FC<SphereSceneProps> = ({
           <meshBasicMaterial map={texture} side={THREE.BackSide} />
         </mesh>
       )}
+
+      {/* Interactive 3D Floating Hotspots */}
+      {texture &&
+        view.hotspots.map((hs) => (
+          <Html key={hs.id} position={hs.position} center distanceFactor={280}>
+            <div className={styles.hotspotTag}>
+              <span className={styles.hotspotTitle}>● {hs.label}</span>
+              <span className={styles.hotspotDetail}>{hs.detail}</span>
+            </div>
+          </Html>
+        ))}
     </>
   );
 };
@@ -153,6 +166,9 @@ export const Cafe360Tour: React.FC<Cafe360TourProps> = ({ enablePin = true }) =>
   const [corsFallbackTriggered, setCorsFallbackTriggered] = useState(false);
 
   const activeView = PANORAMA_VIEWS[activeViewIndex] ?? PANORAMA_VIEWS[0];
+  const directionsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
+    `${CAFE_INFO.name} ${CAFE_INFO.address}`
+  )}`;
 
   const handleTextureReady = useCallback(() => {
     setTextureLoaded(true);
@@ -165,16 +181,17 @@ export const Cafe360Tour: React.FC<Cafe360TourProps> = ({ enablePin = true }) =>
 
   const handleSwitchView = (index: number) => {
     if (index === activeViewIndex) return;
-    if (renderMode === 'sphere') {
+    if (PANORAMA_VIEWS[index]?.mode === 'pano' && renderMode === 'sphere') {
       setTextureLoaded(false);
     }
     setActiveViewIndex(index);
 
+    // 0.35s horizontal VHS scanline flash
     if (vhsFlashRef.current) {
       gsap.fromTo(
         vhsFlashRef.current,
-        { opacity: 0.9, y: -10 },
-        { opacity: 0, y: 0, duration: 0.42, ease: 'power2.out' }
+        { opacity: 0.92, y: -12 },
+        { opacity: 0, y: 0, duration: 0.35, ease: 'power2.out' }
       );
     }
   };
@@ -186,7 +203,6 @@ export const Cafe360Tour: React.FC<Cafe360TourProps> = ({ enablePin = true }) =>
     const mm = gsap.matchMedia();
 
     const ctx = gsap.context(() => {
-      // Section entrance reveal
       gsap.from('.js-360-reveal', {
         y: 26,
         opacity: 0,
@@ -203,20 +219,19 @@ export const Cafe360Tour: React.FC<Cafe360TourProps> = ({ enablePin = true }) =>
       const updateTiltAndProgress = (progress: number) => {
         scrollProgressRef.current = progress;
 
-        // Scroll-driven CSS 3D perspective tilt for Street View fallback mode
-        if (iframeTiltRef.current && renderMode === 'embed') {
+        if (iframeTiltRef.current && (renderMode === 'embed' || activeView.mode === 'map')) {
           const rotY = (progress - 0.5) * 6;
-          const rotX = (0.5 - progress) * 3;
+          const rotX = (0.5 - progress) * 2.5;
           gsap.set(iframeTiltRef.current, {
             rotateY: rotY,
             rotateX: rotX,
-            scale: 1.015,
+            scale: 1.01,
           });
         }
 
-        if (renderMode === 'embed' && angleTextRef.current) {
+        if ((renderMode === 'embed' || activeView.mode === 'map') && angleTextRef.current) {
           const deg = Math.round((activeView.heading + progress * 360) % 360);
-          angleTextRef.current.textContent = `ANGLE: ${String(deg).padStart(3, '0')}° • STREET VIEW 360°`;
+          angleTextRef.current.textContent = `PAN: L → R • ${String(deg).padStart(3, '0')}° • 21.2094° N, 81.3260° E`;
         }
       };
 
@@ -225,9 +240,9 @@ export const Cafe360Tour: React.FC<Cafe360TourProps> = ({ enablePin = true }) =>
           ScrollTrigger.create({
             trigger: pinRef.current,
             start: 'top top',
-            end: '+=1500',
+            end: '+=1550',
             pin: true,
-            scrub: 1,
+            scrub: 1.2,
             onUpdate: (self) => updateTiltAndProgress(self.progress),
           });
         });
@@ -237,7 +252,7 @@ export const Cafe360Tour: React.FC<Cafe360TourProps> = ({ enablePin = true }) =>
             trigger: sectionRef.current,
             start: 'top bottom',
             end: 'bottom top',
-            scrub: 1,
+            scrub: 1.2,
             onUpdate: (self) => updateTiltAndProgress(self.progress),
           });
         });
@@ -246,7 +261,7 @@ export const Cafe360Tour: React.FC<Cafe360TourProps> = ({ enablePin = true }) =>
           trigger: sectionRef.current,
           start: 'top bottom',
           end: 'bottom top',
-          scrub: 1,
+          scrub: 1.2,
           onUpdate: (self) => updateTiltAndProgress(self.progress),
         });
       }
@@ -256,7 +271,9 @@ export const Cafe360Tour: React.FC<Cafe360TourProps> = ({ enablePin = true }) =>
       mm.revert();
       ctx.revert();
     };
-  }, [enablePin, renderMode, activeView.heading]);
+  }, [enablePin, renderMode, activeView.heading, activeView.mode]);
+
+  const showMapOrEmbed = activeView.mode === 'map' || renderMode === 'embed';
 
   return (
     <section
@@ -269,17 +286,17 @@ export const Cafe360Tour: React.FC<Cafe360TourProps> = ({ enablePin = true }) =>
         <div className="container">
           <div className={`${styles.headerRow} js-360-reveal`}>
             <div>
-              <div className={styles.kicker}>360° VIRTUAL WALKTHROUGH • OFFICIAL BHILAI PANORAMAS</div>
-              <h2 className={styles.title}>STEP INSIDE CHAPTER 2.</h2>
+              <div className={styles.kicker}>360° LEFT-TO-RIGHT EXPLORER • BHILAI</div>
+              <h2 className={styles.title}>STEP INSIDE THE 90&apos;S CAFE.</h2>
             </div>
 
             <div className="stamp-pill stamp-pill--green">
-              <Compass size={14} /> SHIVAJI CHOWK • 21.2094° N, 81.3260° E
+              <Compass size={14} /> PAN: L → R • 21.2094° N, 81.3260° E
             </div>
           </div>
 
           <div className={`${styles.controlsBar} js-360-reveal`}>
-            <div className={styles.tabs} role="tablist" aria-label="360 degree room views">
+            <div className={styles.tabs} role="tablist" aria-label="360 degree cafe views">
               {PANORAMA_VIEWS.map((view, idx) => (
                 <button
                   key={view.id}
@@ -297,24 +314,36 @@ export const Cafe360Tour: React.FC<Cafe360TourProps> = ({ enablePin = true }) =>
               ))}
             </div>
 
-            <button
-              type="button"
-              className={styles.modePillBtn}
-              onClick={() =>
-                setRenderMode((prev) => (prev === 'sphere' ? 'embed' : 'sphere'))
-              }
-              title="Toggle between Three.js 360° Sphere and Google Street View Embed"
-            >
-              <Eye size={14} />
-              <span>
-                {renderMode === 'sphere' ? 'MODE: 3D SPHERE (SWITCH TO STREET VIEW)' : 'MODE: STREET VIEW 360°'}
-              </span>
-            </button>
+            <div className={styles.rightActions}>
+              {activeView.mode === 'pano' && (
+                <button
+                  type="button"
+                  className={styles.modePillBtn}
+                  onClick={() =>
+                    setRenderMode((prev) => (prev === 'sphere' ? 'embed' : 'sphere'))
+                  }
+                >
+                  <Eye size={14} />
+                  <span>
+                    {renderMode === 'sphere' ? 'SWITCH TO STREET VIEW' : 'SWITCH TO 3D SPHERE'}
+                  </span>
+                </button>
+              )}
+
+              <a
+                href={directionsUrl}
+                target="_blank"
+                rel="noreferrer"
+                className={`${styles.modePillBtn} ${styles.directionsBtn}`}
+              >
+                <Navigation size={14} />
+                <span>GET DIRECTIONS ↗</span>
+              </a>
+            </div>
           </div>
 
           <div className={`${styles.viewportShell} js-360-reveal`}>
-            {/* Dual-Mode 360 Engine */}
-            {renderMode === 'sphere' ? (
+            {!showMapOrEmbed ? (
               <div className={styles.sceneLayer}>
                 {!textureLoaded && (
                   <div className={styles.loadingCover}>
@@ -341,7 +370,7 @@ export const Cafe360Tour: React.FC<Cafe360TourProps> = ({ enablePin = true }) =>
                 <iframe
                   key={activeView.panoId}
                   src={activeView.embedUrl}
-                  title={`360° Street View — ${activeView.title}`}
+                  title={`360° Explorer — ${activeView.title}`}
                   className={styles.streetViewIframe}
                   allowFullScreen
                   loading="lazy"
@@ -350,7 +379,7 @@ export const Cafe360Tour: React.FC<Cafe360TourProps> = ({ enablePin = true }) =>
               </div>
             )}
 
-            {/* VHS Scanline Flash on Switch */}
+            {/* 0.35s VHS Scanline Flash */}
             <div ref={vhsFlashRef} className={styles.vhsFlash} aria-hidden="true" />
 
             {/* Retro Camera Viewfinder HUD Overlay */}
@@ -364,25 +393,27 @@ export const Cafe360Tour: React.FC<Cafe360TourProps> = ({ enablePin = true }) =>
               <div className={styles.hudTop}>
                 <div className={styles.hudPill}>
                   <span className={styles.recDot} />
-                  <span>PANO: {activeView.panoId}</span>
+                  <span>{activeView.panoId}</span>
                 </div>
                 <div className={styles.hudPill}>
                   <span ref={angleTextRef}>
-                    ANGLE: {Math.round(activeView.heading)}° • BHILAI
+                    PAN: L → R • {Math.round(activeView.heading)}° • 21.2094° N, 81.3260° E
                   </span>
                 </div>
               </div>
 
               <div className={styles.hudBottom}>
                 <div className={styles.hintBanner}>
-                  SCROLL TO PAN 360° OR DRAG TO LOOK AROUND
+                  SCROLL TO PAN LEFT → RIGHT 360° OR DRAG TO EXPLORE
                 </div>
                 <div className={styles.hudPill}>
-                  {corsFallbackTriggered
-                    ? 'GOOGLE STREET VIEW 360° (AUTO-FALLBACK)'
-                    : renderMode === 'sphere'
-                      ? 'THREE.JS 360° SPHERE'
-                      : 'GOOGLE STREET VIEW 360°'}
+                  {activeView.mode === 'map'
+                    ? 'SHIVAJI CHOWK 3D MAP'
+                    : corsFallbackTriggered
+                      ? 'STREET VIEW 360° (AUTO-FALLBACK)'
+                      : renderMode === 'sphere'
+                        ? 'THREE.JS 360° SPHERE (L → R)'
+                        : 'GOOGLE STREET VIEW 360°'}
                 </div>
               </div>
             </div>
@@ -393,7 +424,7 @@ export const Cafe360Tour: React.FC<Cafe360TourProps> = ({ enablePin = true }) =>
               <strong>{activeView.title}</strong> — {activeView.subtitle}
             </span>
             <span>
-              LAT/LNG: {activeView.lat}, {activeView.lng}
+              {CAFE_INFO.landmark.toUpperCase()} • {activeView.lat}, {activeView.lng}
             </span>
           </div>
 

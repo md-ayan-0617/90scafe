@@ -13,7 +13,7 @@ const bookingSchema = z.object({
     .regex(/^[0-9+\-\s]{10,15}$/, 'Enter a valid 10-digit Indian mobile number.'),
   date: z.string().min(1, 'Pick a date.'),
   timeSlot: z.string().min(1, 'Choose a time slot.'),
-  guests: z.coerce.number().min(1, 'Minimum 1 guest.').max(25, 'Max 25 per online ticket.'),
+  guests: z.coerce.number().min(1, 'Minimum 1 guest.').max(35, 'Max 35 per online ticket.'),
   seating: z.string().min(1, 'Select a seating zone.'),
   occasion: z.string().min(1, 'Select an occasion.'),
   notes: z.string().optional(),
@@ -37,22 +37,22 @@ export const ReservePage: React.FC = () => {
       date: todayStr,
       timeSlot: '7:30 PM',
       guests: 4,
-      seating: 'Malgudi Leather Booth',
+      seating: 'Indoor AC Booth',
       occasion: 'Casual Coffee & Vinyl',
     },
   });
 
   const onSubmit = (data: BookingFormValues) => {
     const message = [
-      `Hello *The 90's Cafe - Chapter 2 (Bhilai)*!`,
+      `Hello *The 90's Cafe (Bhilai)*!`,
       `I'd like to reserve a table:`,
       `• *Name:* ${data.guestName}`,
       `• *Phone:* ${data.phone}`,
       `• *Date & Time:* ${data.date} at ${data.timeSlot}`,
       `• *Guests:* ${data.guests}`,
-      `• *Zone:* ${data.seating}`,
+      `• *Seating Preference:* ${data.seating}`,
       `• *Occasion:* ${data.occasion}`,
-      data.notes ? `• *Notes:* ${data.notes}` : '',
+      data.notes ? `• *Special Requests:* ${data.notes}` : '',
     ]
       .filter(Boolean)
       .join('\n');
@@ -69,7 +69,7 @@ export const ReservePage: React.FC = () => {
         <div className={styles.grid}>
           <div>
             <div className={styles.kicker}>RESERVE YOUR TABLE • INSTANT WHATSAPP</div>
-            <h1 className={styles.title}>BOOK A BOOTH AT CHAPTER 2.</h1>
+            <h1 className={styles.title}>BOOK A BOOTH AT THE 90&apos;S CAFE.</h1>
             <p className={styles.desc}>
               Planning an affogato catch-up, a 90s birthday jam session, or a match screening night
               with your crew? Reserve your preferred corner and confirm instantly via WhatsApp.
@@ -86,10 +86,16 @@ export const ReservePage: React.FC = () => {
                 <strong>DIRECT WHATSAPP:</strong> {CAFE_INFO.phone}
               </div>
               <div>
-                <strong>KITCHEN:</strong> 100% Pure Vegetarian • Vegan Options
+                <strong>KITCHEN:</strong> 100% Pure Vegetarian • Vegan &amp; Jain Options
               </div>
-              <div>
-                <strong>PERKS:</strong> Free Parking • Wheelchair Accessible • Live Stage
+              <div style={{ borderTop: '1.5px solid var(--border-ink)', paddingTop: '0.65rem' }}>
+                <strong style={{ color: 'var(--accent-red)' }}>
+                  CAFE ETIQUETTE &amp; GROUP BOOKING NOTES:
+                </strong>
+                <br />• Tables are held for 20 minutes past reservation time.
+                <br />• Groups of 8+ can request our Private Dining Room &amp; custom decor.
+                <br />• Eggless birthday cakes welcome with prior note.
+                <br />• Free parking &amp; wheelchair accessible entrance at Shivaji Chowk.
               </div>
             </div>
           </div>
@@ -127,7 +133,13 @@ export const ReservePage: React.FC = () => {
                   <label className={styles.label} htmlFor="date">
                     DATE *
                   </label>
-                  <input id="date" type="date" min={todayStr} className={styles.input} {...register('date')} />
+                  <input
+                    id="date"
+                    type="date"
+                    min={todayStr}
+                    className={styles.input}
+                    {...register('date')}
+                  />
                   {errors.date && <div className={styles.error}>{errors.date.message}</div>}
                 </div>
 
@@ -138,7 +150,7 @@ export const ReservePage: React.FC = () => {
                   <select id="timeSlot" className={styles.select} {...register('timeSlot')}>
                     <option value="11:30 AM">11:30 AM (Morning Espresso)</option>
                     <option value="1:30 PM">1:30 PM (Lunch &amp; Garlic Breads)</option>
-                    <option value="4:30 PM">4:30 PM (Chai &amp; Malgudi Hours)</option>
+                    <option value="4:30 PM">4:30 PM (Sunset Chai Happy Hours)</option>
                     <option value="7:30 PM">7:30 PM (Live Acoustic / Dinner)</option>
                     <option value="9:00 PM">9:00 PM (Late Night Track-Light)</option>
                   </select>
@@ -146,13 +158,13 @@ export const ReservePage: React.FC = () => {
 
                 <div>
                   <label className={styles.label} htmlFor="guests">
-                    NUMBER OF GUESTS *
+                    GUEST COUNT *
                   </label>
                   <input
                     id="guests"
                     type="number"
                     min={1}
-                    max={25}
+                    max={35}
                     className={styles.input}
                     {...register('guests')}
                   />
@@ -161,13 +173,13 @@ export const ReservePage: React.FC = () => {
 
                 <div>
                   <label className={styles.label} htmlFor="seating">
-                    SEATING ZONE *
+                    SEATING PREFERENCE *
                   </label>
                   <select id="seating" className={styles.select} {...register('seating')}>
-                    <option value="Malgudi Leather Booth">Malgudi Leather Booth</option>
-                    <option value="Vinyl Wall Walnut Bench">Vinyl Wall Walnut Bench</option>
-                    <option value="Acoustic Stage Front">Acoustic Stage Front (Green Guitar)</option>
-                    <option value="Wheelchair Accessible Table">Wheelchair Accessible Table</option>
+                    <option value="Indoor AC Booth">Indoor AC Booth</option>
+                    <option value="Vinyl Wall Table">Vinyl Wall Table</option>
+                    <option value="Outdoor Patio">Outdoor Patio</option>
+                    <option value="Private Dining Room">Private Dining Room</option>
                   </select>
                 </div>
 
@@ -177,29 +189,33 @@ export const ReservePage: React.FC = () => {
                   </label>
                   <select id="occasion" className={styles.select} {...register('occasion')}>
                     <option value="Casual Coffee & Vinyl">Casual Coffee &amp; Vinyl</option>
-                    <option value="Birthday / Group Celebration">Birthday / Group Celebration</option>
-                    <option value="Live Acoustic / Open Mic">Live Acoustic / Open Mic</option>
-                    <option value="Sports Screening Table">Sports Screening Table</option>
-                    <option value="100% Vegan Tasting">100% Vegan Tasting</option>
+                    <option value="Birthday Party & Decor">Birthday Party &amp; Decor</option>
+                    <option value="College Reunion / Group Hangout">
+                      College Reunion / Group Hangout
+                    </option>
+                    <option value="Live Acoustic / Match Screening">
+                      Live Acoustic / Match Screening
+                    </option>
+                    <option value="Vegan / Jain Family Dining">Vegan / Jain Family Dining</option>
                   </select>
                 </div>
 
                 <div className={styles.fieldFull}>
                   <label className={styles.label} htmlFor="notes">
-                    SONG REQUEST OR DIETARY NOTE (OPTIONAL)
+                    SPECIAL REQUESTS (SONG / JAIN / VEGAN / CAKE)
                   </label>
                   <textarea
                     id="notes"
                     rows={3}
                     className={styles.textarea}
-                    placeholder="e.g. Play Lucky Ali on the vinyl wall / Vegan cake pre-order..."
+                    placeholder="e.g. Play Lucky Ali on the vinyl wall / Jain preparation / Eggless birthday cake..."
                     {...register('notes')}
                   />
                 </div>
               </div>
 
               <button type="submit" className={styles.submitBtn}>
-                CONFIRM &amp; OPEN WHATSAPP BOOKING ↗
+                CONFIRM &amp; OPEN WHATSAPP BOOKING (+91 77710 11990) ↗
               </button>
             </form>
 
@@ -213,12 +229,7 @@ export const ReservePage: React.FC = () => {
                   {summary.guests} guests on {summary.date} at {summary.timeSlot} ({summary.seating}).
                   If WhatsApp did not open automatically, click below:
                 </p>
-                <a
-                  href={confirmedUrl}
-                  target="_blank"
-                  rel="noreferrer"
-                  className={styles.waBtn}
-                >
+                <a href={confirmedUrl} target="_blank" rel="noreferrer" className={styles.waBtn}>
                   SEND TO {CAFE_INFO.phone} ON WHATSAPP <ExternalLink size={14} />
                 </a>
               </div>

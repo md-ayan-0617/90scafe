@@ -11,8 +11,8 @@ export interface CafeInfo {
   phone: string;
   whatsappRaw: string;
   timings: string;
-  openHour: number;
-  closeHour: number;
+  rating: string;
+  reviewCount: string;
   coordinates: string;
   dietary: string;
   features: string[];
@@ -23,8 +23,8 @@ export interface CafeInfo {
 }
 
 export const CAFE_INFO: CafeInfo = {
-  name: "The 90's Cafe - Chapter 2",
-  shortName: "THE 90'S CAFE — CHAPTER 2",
+  name: "The 90's Cafe",
+  shortName: "THE 90'S CAFE",
   descriptor: '1990S VINYL, MALGUDI NOSTALGIA & PURE VEG CAFE • BHILAI',
   address: 'Shivaji Chowk, Nehru Nagar East, Bhilai, Chhattisgarh 490020',
   landmark: 'Shivaji Chowk • Nehru Nagar East',
@@ -32,20 +32,18 @@ export const CAFE_INFO: CafeInfo = {
   pincode: '490020',
   phone: '+91 77710 11990',
   whatsappRaw: '917771011990',
-  timings: 'Daily 11:00 AM – 11:00 PM',
-  openHour: 11,
-  closeHour: 23,
-  coordinates: '21.2094° N, 81.3412° E • BHILAI',
-  dietary: '100% Pure Vegetarian • Vegan Friendly',
+  timings: 'Monday – Sunday, 11:00 AM – 11:00 PM',
+  rating: '4.4★',
+  reviewCount: '1,600+ diners',
+  coordinates: '21.2094° N, 81.3260° E • BHILAI',
+  dietary: '100% Pure Vegetarian • Vegan & Jain Friendly',
   features: [
-    '100% Pure Vegetarian',
-    'Vegan Options Available',
-    'Signature Espresso Affogato',
-    'Loaded Garlic Breads',
-    'Live Acoustic Music Stage',
-    'Live Sports Screening',
     'Free Parking',
     'Wheelchair Accessible',
+    'Private Dining Room',
+    'High-Speed Wi-Fi',
+    'Birthday & Group Hosting',
+    'UPI / Card / NFC Accepted',
   ],
   photoSlots: {
     vinylWall: '/images/vinyl-wall.jpg',
@@ -63,6 +61,7 @@ export interface WallTile {
   year: string;
   labelColor: string;
   accentColor: string;
+  photoSrc?: string;
   motif:
     | 'mic'
     | 'cassette'
@@ -78,19 +77,19 @@ export interface WallTile {
     | 'stage';
 }
 
-// Mirrors the 3-row checkerboard wall in public/images/vinyl-wall.jpg
 export const VINYL_WALL_TILES: WallTile[] = [
-  // Row 1 (frame, vinyl, frame, vinyl, frame, vinyl, frame, vinyl)
+  // Row 1
   {
     id: 'tile-1',
     row: 1,
     col: 1,
     kind: 'frame',
-    title: 'INDIPOP BANDS',
-    subtitle: 'Euphoria & Silk Route Era',
+    title: 'VINYL & STAGE',
+    subtitle: 'Our Iconic Checkerboard Wall',
     year: '1998',
     labelColor: '#D93829',
     accentColor: '#E59A3C',
+    photoSrc: '/images/vinyl-wall.jpg',
     motif: 'stage',
   },
   {
@@ -110,11 +109,12 @@ export const VINYL_WALL_TILES: WallTile[] = [
     row: 1,
     col: 3,
     kind: 'frame',
-    title: 'ALKA & KAVITA',
-    subtitle: 'Golden Melodies on Doordarshan',
-    year: '1994',
+    title: 'ESPRESSO AFFOGATO',
+    subtitle: 'House Signature Pour',
+    year: '90S',
     labelColor: '#D93829',
     accentColor: '#8B5233',
+    photoSrc: '/images/affogato.jpg',
     motif: 'mic',
   },
   {
@@ -134,11 +134,12 @@ export const VINYL_WALL_TILES: WallTile[] = [
     row: 1,
     col: 5,
     kind: 'frame',
-    title: 'UNPLUGGED 90S',
-    subtitle: 'Lucky Ali & Strings Corner',
+    title: 'ACOUSTIC STAGE',
+    subtitle: 'Live Unplugged Fridays',
     year: '1996',
     labelColor: '#1E5641',
     accentColor: '#F2EFE9',
+    photoSrc: '/images/cafe-acoustic-corner.jpg',
     motif: 'guitar',
   },
   {
@@ -158,11 +159,12 @@ export const VINYL_WALL_TILES: WallTile[] = [
     row: 1,
     col: 7,
     kind: 'frame',
-    title: 'KISHORE & PANCHAM',
-    subtitle: 'Timeless Vinyl Legacy',
-    year: '1990',
+    title: 'GARLIC SOURDOUGH',
+    subtitle: 'Oven-Blistered Pull Apart',
+    year: '90S',
     labelColor: '#6E4730',
     accentColor: '#D93829',
+    photoSrc: '/images/garlic-bread.jpg',
     motif: 'harmonium',
   },
   {
@@ -170,15 +172,15 @@ export const VINYL_WALL_TILES: WallTile[] = [
     row: 1,
     col: 8,
     kind: 'vinyl',
-    title: 'CHAPTER 2 DUB',
-    subtitle: 'Bhilai Acoustic Jam LP',
+    title: 'BHILAI DUB LP',
+    subtitle: 'The 90s Cafe House Pressing',
     year: '1999',
     labelColor: '#D93829',
     accentColor: '#F2EFE9',
     motif: 'tape',
   },
 
-  // Row 2 (vinyl, frame, vinyl, frame, vinyl, frame, vinyl, frame)
+  // Row 2
   {
     id: 'tile-9',
     row: 2,
@@ -196,11 +198,12 @@ export const VINYL_WALL_TILES: WallTile[] = [
     row: 2,
     col: 2,
     kind: 'frame',
-    title: 'CHITRAHAAR 8PM',
-    subtitle: 'Wednesday CRT Television Glow',
+    title: 'MALGUDI MURAL',
+    subtitle: 'Swami & Red Kite Wall',
     year: '1993',
     labelColor: '#181818',
     accentColor: '#E59A3C',
+    photoSrc: '/images/malgudi-mural.jpg',
     motif: 'tv',
   },
   {
@@ -220,11 +223,12 @@ export const VINYL_WALL_TILES: WallTile[] = [
     row: 2,
     col: 4,
     kind: 'frame',
-    title: 'WALKMAN TAPES',
-    subtitle: 'TDK 90-Minute Mixtapes',
+    title: 'ANALOG TURNTABLE',
+    subtitle: '33 RPM Warmth',
     year: '1995',
     labelColor: '#A64B38',
     accentColor: '#F2EFE9',
+    photoSrc: '/images/cafe-retro-wall.jpg',
     motif: 'walkman',
   },
   {
@@ -244,11 +248,12 @@ export const VINYL_WALL_TILES: WallTile[] = [
     row: 2,
     col: 6,
     kind: 'frame',
-    title: 'KODAK 35MM FILM',
-    subtitle: 'Bhilai Civic Centre Memories',
-    year: '1997',
+    title: 'SLIDER PLATTER',
+    subtitle: 'Brioche Mini Burgers',
+    year: '90S',
     labelColor: '#E59A3C',
     accentColor: '#181818',
+    photoSrc: '/images/sliders.jpg',
     motif: 'camera',
   },
   {
@@ -268,25 +273,27 @@ export const VINYL_WALL_TILES: WallTile[] = [
     row: 2,
     col: 8,
     kind: 'frame',
-    title: 'SWAMI & FRIENDS',
-    subtitle: 'Malgudi Junction Station',
+    title: 'AC LOUNGE BOOTHS',
+    subtitle: 'Quilted Leather & Wood',
     year: '1991',
     labelColor: '#D93829',
     accentColor: '#F2EFE9',
+    photoSrc: '/images/cafe-ac-booths.jpg',
     motif: 'station',
   },
 
-  // Row 3 (frame, vinyl, frame, vinyl, frame, vinyl, frame, vinyl)
+  // Row 3
   {
     id: 'tile-17',
     row: 3,
     col: 1,
     kind: 'frame',
-    title: 'ROCK MACHINE',
-    subtitle: 'Indian Indie Rock Roots',
+    title: 'MASALA CHAI',
+    subtitle: 'Cardamom & Kesar Steep',
     year: '1992',
     labelColor: '#1E5641',
     accentColor: '#E59A3C',
+    photoSrc: '/images/masala-chai.jpg',
     motif: 'guitar',
   },
   {
@@ -306,11 +313,12 @@ export const VINYL_WALL_TILES: WallTile[] = [
     row: 3,
     col: 3,
     kind: 'frame',
-    title: 'OOOH SANAM',
-    subtitle: 'Oceanside Nylon Guitar',
+    title: 'FAIRY-LIT PATIO',
+    subtitle: 'Evening Hangout Deck',
     year: '1996',
     labelColor: '#2563EB',
     accentColor: '#F2EFE9',
+    photoSrc: '/images/cafe-outdoor-patio.jpg',
     motif: 'cassette',
   },
   {
@@ -330,11 +338,12 @@ export const VINYL_WALL_TILES: WallTile[] = [
     row: 3,
     col: 5,
     kind: 'frame',
-    title: 'MADE IN INDIA',
-    subtitle: 'Alisha Chinai Pop Era',
+    title: 'WOOD-FIRED PIZZA',
+    subtitle: 'Blistered Basil Crust',
     year: '1995',
     labelColor: '#D93829',
     accentColor: '#E59A3C',
+    photoSrc: '/images/wood-fired-pizza.jpg',
     motif: 'tv',
   },
   {
@@ -354,11 +363,12 @@ export const VINYL_WALL_TILES: WallTile[] = [
     row: 3,
     col: 7,
     kind: 'frame',
-    title: 'COLONIAL COUSINS',
-    subtitle: 'MTV Unplugged Pioneers',
+    title: 'BROWNIE SUNDAE',
+    subtitle: 'Warm Walnut Fudge',
     year: '1996',
     labelColor: '#1E5641',
     accentColor: '#F2EFE9',
+    photoSrc: '/images/brownie-sundae.jpg',
     motif: 'stage',
   },
   {
@@ -379,15 +389,18 @@ export interface MenuItem {
   id: string;
   trackNo: string;
   name: string;
-  category: Exclude<MenuCategory, 'ALL TRACKS'>;
+  category: Exclude<MenuCategory, 'ALL'>;
   price: number;
   description: string;
+  tastingNotes: string;
+  profileTag: string;
   tags: string[];
   isVegan: boolean;
   isSignature?: boolean;
   prepTime: string;
   accentColor: string;
-  illustration: 'affogato' | 'garlic-bread' | 'chai' | 'sliders' | 'cold-coffee' | 'pasta' | 'brownie' | 'vegan-bowl' | 'pizza' | 'shake';
+  image: string;
+  fallbackImage: string;
 }
 
 export const MENU_ITEMS: MenuItem[] = [
@@ -399,207 +412,483 @@ export const MENU_ITEMS: MenuItem[] = [
     price: 180,
     description:
       'Double-shot Chikmagalur dark roast poured hot over hand-churned Madagascar vanilla bean gelato with toasted walnut crumble.',
+    tastingNotes: 'Velvety bittersweet crema melting into cold vanilla bean & crunchy walnuts.',
+    profileTag: 'BITTERSWEET • CREAMY',
     tags: ['BESTSELLER', 'SIGNATURE', 'PURE VEG'],
     isVegan: false,
     isSignature: true,
     prepTime: '5 MIN',
     accentColor: '#6E4730',
-    illustration: 'affogato',
+    image: '/images/affogato.jpg',
+    fallbackImage: '/images/vegan-affogato.jpg',
   },
   {
     id: 'track-02',
     trackNo: 'TRACK 02',
     name: 'LOADED CHEESE GARLIC BREAD',
-    category: 'GARLIC BREADS',
+    category: 'GARLIC BREADS & TOASTS',
     price: 210,
     description:
-      'Oven-blistered sourdough baguette slathered in roasted confit garlic herb butter, aged mozzarella pull, jalapeños & oregano.',
-    tags: ['HOUSE FAVORITE', 'OVEN FRESH'],
+      'Golden-brown artisan sourdough garlic loaf pulling apart with melted mozzarella, confit garlic cloves, chili flakes & oregano.',
+    tastingNotes: 'Crisp blistered crust outside, molten herb-garlic mozzarella pull inside.',
+    profileTag: 'SAVORY • EXTRA CHEESY',
+    tags: ['BESTSELLER', 'SIGNATURE', 'PURE VEG'],
     isVegan: false,
     isSignature: true,
     prepTime: '10 MIN',
     accentColor: '#D93829',
-    illustration: 'garlic-bread',
+    image: '/images/garlic-bread.jpg',
+    fallbackImage: '/images/chilli-garlic-toast.jpg',
   },
   {
     id: 'track-03',
     trackNo: 'TRACK 03',
-    name: 'BOMBAY MASALA CHAI',
-    category: 'COFFEE & AFFOGATO',
-    price: 90,
+    name: '90S RETRO VEG SLIDER PLATTER',
+    category: 'BURGERS & PLATTERS',
+    price: 260,
     description:
-      'Slow-simmered Assam CTC leaf brewed with crushed green cardamom, fresh ginger, lemongrass & Parle-style glucose biscuit on the side.',
-    tags: ['MALGUDI PICK', 'PURE VEG'],
+      'Three gourmet mini brioche veggie burgers stacked with crispy herb patties, melted cheddar, caramelized onions & peri-peri fries.',
+    tastingNotes: 'Buttery toasted brioche paired with spiced cottage cheese & crunchy masala fries.',
+    profileTag: 'SPICED • SHARING PLATTER',
+    tags: ['BESTSELLER', 'SIGNATURE', 'PURE VEG'],
     isVegan: false,
     isSignature: true,
-    prepTime: '6 MIN',
-    accentColor: '#8B5233',
-    illustration: 'chai',
+    prepTime: '14 MIN',
+    accentColor: '#1E5641',
+    image: '/images/sliders.jpg',
+    fallbackImage: '/images/peri-peri-fries.jpg',
   },
   {
     id: 'track-04',
     trackNo: 'TRACK 04',
-    name: '90S VEG SLIDER PLATTER',
-    category: 'FAST FOOD',
-    price: 260,
+    name: 'BOMBAY MASALA & KESAR CHAI',
+    category: 'CHAI & SHAKES',
+    price: 95,
     description:
-      'Trio of toasted brioche mini burgers: spiced paneer tikka, smoky peri-peri aloo crisp, and herb-corn melt with masala fries.',
-    tags: ['GROUP PICK', 'PURE VEG'],
+      'Steaming cutting chai glasses brewed with Assam CTC leaves, saffron strands, crushed cardamom, fresh ginger & crispy bun maska.',
+    tastingNotes: 'Aromatic spice warmth balanced with caramelized cardamom sweetness.',
+    profileTag: 'SPICED • NOSTALGIC',
+    tags: ['MALGUDI PICK', 'SIGNATURE', 'PURE VEG'],
     isVegan: false,
     isSignature: true,
-    prepTime: '14 MIN',
-    accentColor: '#1E5641',
-    illustration: 'sliders',
+    prepTime: '6 MIN',
+    accentColor: '#8B5233',
+    image: '/images/masala-chai.jpg',
+    fallbackImage: '/images/affogato.jpg',
   },
   {
     id: 'track-05',
     trackNo: 'TRACK 05',
-    name: 'OAT MILK HAZELNUT AFFOGATO',
-    category: 'VEGAN',
-    price: 210,
+    name: 'PLANT-POWERED VEGAN BUDDHA BOWL',
+    category: 'DESSERTS & VEGAN',
+    price: 265,
     description:
-      '100% plant-based coconut-oat vanilla scoop drowned in nutty espresso and roasted Piedmont hazelnut praline.',
-    tags: ['100% VEGAN', 'DAIRY FREE'],
+      'Vibrant bowl of herbed quinoa, crispy roasted chickpeas, fresh avocado slices, charred sweet corn, pickled onions & tahini drizzle.',
+    tastingNotes: 'Bright lemon-tahini creaminess with roasted nutty crunch & fresh greens.',
+    profileTag: '100% VEGAN • WHOLESOME',
+    tags: ['100% VEGAN', 'CHEF SPECIAL', 'HIGH PROTEIN'],
     isVegan: true,
-    prepTime: '6 MIN',
+    isSignature: true,
+    prepTime: '12 MIN',
     accentColor: '#1E5641',
-    illustration: 'affogato',
+    image: '/images/vegan-bowl.jpg',
+    fallbackImage: '/images/vegan-affogato.jpg',
   },
   {
     id: 'track-06',
     trackNo: 'TRACK 06',
-    name: 'CHILLI CORN EXOTICA GARLIC BREAD',
-    category: 'GARLIC BREADS',
-    price: 230,
+    name: 'NOSTALGIA HOT FUDGE BROWNIE SUNDAE',
+    category: 'DESSERTS & VEGAN',
+    price: 240,
     description:
-      'Charred sweet corn, bird-eye green chilli, red bell pepper & triple cheese melt over thick garlic-toasted rustic loaf.',
-    tags: ['SPICY', 'PURE VEG'],
+      'Warm fudgy walnut brownie served in a cast-iron skillet topped with vanilla bean gelato, glossy dark chocolate sauce & roasted almonds.',
+    tastingNotes: '70% single-origin dark cocoa warmth contrasting with cold Madagascar vanilla.',
+    profileTag: 'RICH • DECADENT SWEET',
+    tags: ['BESTSELLER', 'SIGNATURE', 'PURE VEG'],
     isVegan: false,
-    prepTime: '11 MIN',
-    accentColor: '#D93829',
-    illustration: 'garlic-bread',
+    isSignature: true,
+    prepTime: '9 MIN',
+    accentColor: '#4A2E1E',
+    image: '/images/brownie-sundae.jpg',
+    fallbackImage: '/images/affogato.jpg',
   },
   {
     id: 'track-07',
     trackNo: 'TRACK 07',
-    name: 'VEGAN PESTO OLIVE GARLIC LOAF',
-    category: 'VEGAN',
-    price: 220,
+    name: 'OAT MILK HAZELNUT AFFOGATO',
+    category: 'COFFEE & AFFOGATO',
+    price: 210,
     description:
-      'Extra-virgin olive oil roasted garlic bread topped with house walnut-basil pesto, Kalamata olives & sun-dried tomatoes.',
-    tags: ['100% VEGAN', 'HERB CRUST'],
+      '100% dairy-free coconut-oat vanilla gelato drowned in double Chikmagalur espresso and roasted Piedmont hazelnut praline.',
+    tastingNotes: 'Nutty roasted hazelnut finish with silky plant-based gelato.',
+    profileTag: '100% VEGAN • NUTTY',
+    tags: ['100% VEGAN', 'DAIRY FREE'],
     isVegan: true,
-    prepTime: '10 MIN',
+    prepTime: '6 MIN',
     accentColor: '#1E5641',
-    illustration: 'garlic-bread',
+    image: '/images/vegan-affogato.jpg',
+    fallbackImage: '/images/affogato.jpg',
   },
   {
     id: 'track-08',
     trackNo: 'TRACK 08',
-    name: 'OLD-SCHOOL COLD COFFEE SHAKE',
+    name: 'COLD BREW TONIC & ICED CARAMEL LATTE',
     category: 'COFFEE & AFFOGATO',
-    price: 160,
+    price: 190,
     description:
-      'Thick, frothy 90s canteen-style blended coffee served in a tall frosted glass with dark cocoa dust and coffee jelly.',
-    tags: ['NOSTALGIA', 'BESTSELLER'],
-    isVegan: false,
+      '18-hour slow-steeped Chikmagalur cold brew layered with sparkling botanical tonic, charred orange peel & house salted caramel.',
+    tastingNotes: 'Crisp citrus effervescence meets smooth slow-extracted chocolatey espresso.',
+    profileTag: 'REFRESHING • CITRUS',
+    tags: ['CHEF SPECIAL', 'VEGAN OPTION'],
+    isVegan: true,
     prepTime: '5 MIN',
     accentColor: '#6E4730',
-    illustration: 'cold-coffee',
+    image: '/images/cold-brew-tonic.jpg',
+    fallbackImage: '/images/affogato.jpg',
   },
   {
     id: 'track-09',
     trackNo: 'TRACK 09',
-    name: 'TANDOORI PANEER WOOD-BAKED PIZZA',
-    category: 'FAST FOOD',
-    price: 310,
+    name: 'CHILLI CORN EXOTICA GARLIC TOAST',
+    category: 'GARLIC BREADS & TOASTS',
+    price: 225,
     description:
-      'Hand-stretched crisp thin crust layered with smoky makhani marinara, char-grilled paneer cubes, red onion & coriander.',
-    tags: ['SHARING SIZE', 'PURE VEG'],
+      'Thick-cut rustic sourdough topped with charred sweet corn, bird-eye green chilli, roasted red peppers & triple mozzarella melt.',
+    tastingNotes: 'Fiery green chilli kick balanced by sweet golden corn and melted cheese.',
+    profileTag: 'SPICY • CRUNCHY',
+    tags: ['SPICY PICK', 'PURE VEG'],
     isVegan: false,
-    prepTime: '16 MIN',
-    accentColor: '#A64B38',
-    illustration: 'pizza',
+    prepTime: '11 MIN',
+    accentColor: '#D93829',
+    image: '/images/chilli-garlic-toast.jpg',
+    fallbackImage: '/images/garlic-bread.jpg',
   },
   {
     id: 'track-10',
     trackNo: 'TRACK 10',
-    name: 'ARRABBIATA PENNE & HERB TOAST',
-    category: 'FAST FOOD',
-    price: 270,
+    name: 'VEGAN PESTO & OLIVE BRUSCHETTA LOAF',
+    category: 'GARLIC BREADS & TOASTS',
+    price: 220,
     description:
-      'Al dente penne tossed in slow-simmered San Marzano tomato-garlic chilli sauce with black olives, basil & two garlic bread slices.',
-    tags: ['COMFORT', 'VEGAN OPTION'],
+      'Extra-virgin olive oil roasted garlic sourdough layered with walnut-basil pesto, Kalamata olives & slow-roasted cherry tomatoes.',
+    tastingNotes: 'Bright garden basil and roasted garlic oil on crunchy artisan crumb.',
+    profileTag: '100% VEGAN • HERBY',
+    tags: ['100% VEGAN', 'JAIN OPTION'],
     isVegan: true,
-    prepTime: '14 MIN',
-    accentColor: '#D93829',
-    illustration: 'pasta',
+    prepTime: '10 MIN',
+    accentColor: '#1E5641',
+    image: '/images/garlic-bread.jpg',
+    fallbackImage: '/images/chilli-garlic-toast.jpg',
   },
   {
     id: 'track-11',
     trackNo: 'TRACK 11',
-    name: 'SIZZLING WALNUT BROWNIE & VANILLA',
-    category: 'DESSERTS',
-    price: 240,
+    name: 'PERI-PERI CHEESE FRIES & NACHOS SUPREME',
+    category: 'BURGERS & PLATTERS',
+    price: 235,
     description:
-      'Warm 70% dark chocolate fudgy walnut brownie on a cast-iron skillet, topped with vanilla scoop & hot fudge pour.',
-    tags: ['LATE NIGHT', 'PURE VEG'],
+      'Double-cooked skin-on fries and crispy corn tortillas loaded with aged cheddar sauce, jalapeños, fresh pico salsa & sour cream.',
+    tastingNotes: 'Smoky peri-peri spice dust with cool salsa & rich cheese drizzle.',
+    profileTag: 'SPICY • MATCH NIGHT PICK',
+    tags: ['BESTSELLER', 'PURE VEG'],
     isVegan: false,
-    prepTime: '9 MIN',
-    accentColor: '#4A2E1E',
-    illustration: 'brownie',
+    prepTime: '10 MIN',
+    accentColor: '#D93829',
+    image: '/images/peri-peri-fries.jpg',
+    fallbackImage: '/images/sliders.jpg',
   },
   {
     id: 'track-12',
     trackNo: 'TRACK 12',
-    name: 'ROASTED ALMOND VEGAN BOWL & CHAI',
-    category: 'VEGAN',
-    price: 250,
+    name: 'TANDOORI PANEER CRUNCH BURGER',
+    category: 'BURGERS & PLATTERS',
+    price: 245,
     description:
-      'Crispy herb-roasted chickpeas, avocado-lemon hummus, charred pita triangles & spiced almond-milk kulhad chai.',
-    tags: ['100% VEGAN', 'HIGH PROTEIN'],
-    isVegan: true,
-    prepTime: '12 MIN',
-    accentColor: '#1E5641',
-    illustration: 'vegan-bowl',
+      'Char-grilled smoky tandoori cottage cheese slab, mint-coriander mayo, pickled red cabbage & crispy lettuce in toasted brioche.',
+    tastingNotes: 'Charred smoky paneer with cool herbed chutney crema.',
+    profileTag: 'SMOKY • MEDIUM SPICE',
+    tags: ['CHEF SPECIAL', 'PURE VEG'],
+    isVegan: false,
+    prepTime: '13 MIN',
+    accentColor: '#8B5233',
+    image: '/images/sliders.jpg',
+    fallbackImage: '/images/peri-peri-fries.jpg',
   },
   {
     id: 'track-13',
     trackNo: 'TRACK 13',
-    name: 'BOURBON BISCUIT THICK SHAKE',
-    category: 'DESSERTS',
-    price: 190,
+    name: 'WOOD-FIRED MARGHERITA & BASIL PIZZA',
+    category: 'PASTA & WOOD-FIRED',
+    price: 295,
     description:
-      'Every 90s kid’s favorite chocolate cream biscuit spun into velvety gelato shake with whipped cream & cocoa shard.',
-    tags: ['90S KID HIT', 'PURE VEG'],
+      'Hand-stretched 48-hour fermented thin crust topped with San Marzano tomato sauce, fior di latte mozzarella, fresh basil & EVOO.',
+    tastingNotes: 'Charred leopard-spotted crust with sweet tomato & fragrant sweet basil.',
+    profileTag: 'CLASSIC • STONE BAKED',
+    tags: ['BESTSELLER', 'PURE VEG'],
     isVegan: false,
-    prepTime: '6 MIN',
-    accentColor: '#8B5233',
-    illustration: 'shake',
+    prepTime: '16 MIN',
+    accentColor: '#D93829',
+    image: '/images/wood-fired-pizza.jpg',
+    fallbackImage: '/images/chilli-garlic-toast.jpg',
   },
   {
     id: 'track-14',
     trackNo: 'TRACK 14',
-    name: 'DARK FUDGE VEGAN MOUSSE JAR',
-    category: 'DESSERTS',
-    price: 195,
+    name: 'FARMHOUSE ROASTED VEGGIE THIN CRUST',
+    category: 'PASTA & WOOD-FIRED',
+    price: 335,
     description:
-      'Silky single-origin dark chocolate avocado-coconut mousse layered with crushed digestive crumble & sea salt.',
-    tags: ['100% VEGAN', 'ZERO EGG'],
+      'Wood-fired thin crust loaded with charred bell peppers, baby corn, sautéed mushrooms, black olives, red onion & oregano.',
+    tastingNotes: 'Sweet roasted garden vegetables over crisp wood-blistered dough.',
+    profileTag: 'SHARING SIZE • PURE VEG',
+    tags: ['GROUP PICK', 'JAIN OPTION'],
+    isVegan: false,
+    prepTime: '17 MIN',
+    accentColor: '#1E5641',
+    image: '/images/wood-fired-pizza.jpg',
+    fallbackImage: '/images/garlic-bread.jpg',
+  },
+  {
+    id: 'track-15',
+    trackNo: 'TRACK 15',
+    name: 'CREAMY BASIL PESTO PENNE PASTA',
+    category: 'PASTA & WOOD-FIRED',
+    price: 285,
+    description:
+      'Al dente bronze-die penne tossed in walnut-basil pesto cream with blistered cherry tomatoes, olives & two herb garlic bread slices.',
+    tastingNotes: 'Fragrant fresh basil creaminess served with warm crisp garlic toast.',
+    profileTag: 'HERBY • COMFORTING',
+    tags: ['CHEF SPECIAL', 'PURE VEG'],
+    isVegan: false,
+    prepTime: '14 MIN',
+    accentColor: '#1E5641',
+    image: '/images/pesto-pasta.jpg',
+    fallbackImage: '/images/arrabbiata-pasta.jpg',
+  },
+  {
+    id: 'track-16',
+    trackNo: 'TRACK 16',
+    name: 'SPICY ARRABBIATA PENNE & HERB TOAST',
+    category: 'PASTA & WOOD-FIRED',
+    price: 270,
+    description:
+      'Slow-simmered crushed tomato, roasted garlic & red chilli pasta finished with black olives, fresh basil & toasted sourdough slices.',
+    tastingNotes: 'Bold garlicky heat balanced by sweet plum tomatoes.',
+    profileTag: 'SPICY • VEGAN FRIENDLY',
+    tags: ['100% VEGAN', 'JAIN OPTION'],
     isVegan: true,
-    prepTime: '4 MIN',
+    prepTime: '13 MIN',
+    accentColor: '#D93829',
+    image: '/images/arrabbiata-pasta.jpg',
+    fallbackImage: '/images/pesto-pasta.jpg',
+  },
+  {
+    id: 'track-17',
+    trackNo: 'TRACK 17',
+    name: 'BISCOFF & NUTELLA THICK SHAKE',
+    category: 'CHAI & SHAKES',
+    price: 220,
+    description:
+      'Velvety Belgian Lotus Biscoff & roasted hazelnut cocoa spun thick with vanilla gelato, whipped cream & crushed caramelized biscuits.',
+    tastingNotes: 'Spiced caramelized biscuit crunch with silky hazelnut chocolate.',
+    profileTag: 'INDULGENT • SWEET',
+    tags: ['BESTSELLER', '90S TREAT'],
+    isVegan: false,
+    prepTime: '6 MIN',
+    accentColor: '#6E4730',
+    image: '/images/biscoff-shake.jpg',
+    fallbackImage: '/images/brownie-sundae.jpg',
+  },
+  {
+    id: 'track-18',
+    trackNo: 'TRACK 18',
+    name: 'OLD-SCHOOL CANTEEN COLD COFFEE',
+    category: 'CHAI & SHAKES',
+    price: 165,
+    description:
+      'Frothy 1990s college-canteen style blended coffee in a tall frosted glass topped with dark cocoa dust & coffee jelly.',
+    tastingNotes: 'Nostalgic frothy coffee sweetness with crisp dark cocoa finish.',
+    profileTag: 'CLASSIC • CHILLED',
+    tags: ['BESTSELLER', 'PURE VEG'],
+    isVegan: false,
+    prepTime: '5 MIN',
+    accentColor: '#8B5233',
+    image: '/images/cold-brew-tonic.jpg',
+    fallbackImage: '/images/biscoff-shake.jpg',
+  },
+  {
+    id: 'track-19',
+    trackNo: 'TRACK 19',
+    name: 'DARK FUDGE VEGAN AVOCADO MOUSSE',
+    category: 'DESSERTS & VEGAN',
+    price: 205,
+    description:
+      'Silky 70% dark chocolate coconut-avocado mousse layered with crushed digestive crumble, toasted hazelnuts & flaky sea salt.',
+    tastingNotes: 'Decadent bittersweet dark chocolate with zero dairy or eggs.',
+    profileTag: '100% VEGAN • ZERO EGG',
+    tags: ['100% VEGAN', 'CHEF SPECIAL'],
+    isVegan: true,
+    prepTime: '5 MIN',
     accentColor: '#181818',
-    illustration: 'brownie',
+    image: '/images/brownie-sundae.jpg',
+    fallbackImage: '/images/vegan-affogato.jpg',
   },
 ];
 
 export const MENU_CATEGORIES: MenuCategory[] = [
-  'ALL TRACKS',
+  'ALL',
   'COFFEE & AFFOGATO',
-  'GARLIC BREADS',
-  'FAST FOOD',
-  'DESSERTS',
-  'VEGAN',
+  'GARLIC BREADS & TOASTS',
+  'BURGERS & PLATTERS',
+  'PASTA & WOOD-FIRED',
+  'CHAI & SHAKES',
+  'DESSERTS & VEGAN',
+];
+
+export interface LookbookPhoto {
+  id: string;
+  tag: string;
+  title: string;
+  caption: string;
+  image: string;
+  fallbackImage: string;
+  aspect: 'landscape' | 'portrait';
+}
+
+export const LOOKBOOK_GALLERY: LookbookPhoto[] = [
+  {
+    id: 'look-1',
+    tag: 'INTERIOR • 01',
+    title: 'VINYL CHECKERBOARD WALL',
+    caption: '24 black-framed 12-inch vinyl records & 90s Indian music legends lit by track lights.',
+    image: '/images/vinyl-wall.jpg',
+    fallbackImage: '/images/cafe-retro-wall.jpg',
+    aspect: 'landscape',
+  },
+  {
+    id: 'look-2',
+    tag: 'MURAL • 02',
+    title: 'MALGUDI STATION SKETCH WALL',
+    caption: 'Hand-inked Swami, Postbox Red kite & "ता ना ना ताना ना ना..." above leather booths.',
+    image: '/images/malgudi-mural.jpg',
+    fallbackImage: '/images/cafe-ac-booths.jpg',
+    aspect: 'landscape',
+  },
+  {
+    id: 'look-3',
+    tag: 'SIGNATURE POUR • 03',
+    title: 'ESPRESSO AFFOGATO POUR',
+    caption: 'Hot Chikmagalur dark roast poured tableside over Madagascar vanilla bean gelato.',
+    image: '/images/affogato.jpg',
+    fallbackImage: '/images/vegan-affogato.jpg',
+    aspect: 'landscape',
+  },
+  {
+    id: 'look-4',
+    tag: 'INDOOR AC • 04',
+    title: 'WARM AC LOUNGE & BOOTHS',
+    caption: 'Quilted saddle leather booths and rustic walnut tables for unhurried catch-ups.',
+    image: '/images/cafe-ac-booths.jpg',
+    fallbackImage: '/images/vinyl-wall.jpg',
+    aspect: 'landscape',
+  },
+  {
+    id: 'look-5',
+    tag: 'EVENING PATIO • 05',
+    title: 'FAIRY-LIT OUTDOOR PATIO',
+    caption: 'Breezy Bhilai evenings under warm Edison string lights and acoustic playlists.',
+    image: '/images/cafe-outdoor-patio.jpg',
+    fallbackImage: '/images/cafe-ac-booths.jpg',
+    aspect: 'landscape',
+  },
+  {
+    id: 'look-6',
+    tag: 'LIVE STAGE • 06',
+    title: 'ACOUSTIC GUITAR CORNER',
+    caption: 'Our emerald guitar & walnut platform ready for Friday night unplugged sessions.',
+    image: '/images/cafe-acoustic-corner.jpg',
+    fallbackImage: '/images/vinyl-wall.jpg',
+    aspect: 'landscape',
+  },
+  {
+    id: 'look-7',
+    tag: 'OVEN FRESH • 07',
+    title: 'LOADED CHEESE GARLIC BREAD',
+    caption: 'Blistered golden sourdough brushed with roasted garlic herb butter and molten cheese.',
+    image: '/images/garlic-bread.jpg',
+    fallbackImage: '/images/chilli-garlic-toast.jpg',
+    aspect: 'landscape',
+  },
+  {
+    id: 'look-8',
+    tag: 'SHARING PLATTER • 08',
+    title: '90S VEG SLIDER & FRIES BASKET',
+    caption: 'Crispy herb-patty sliders with masala fries — built for college squads & match nights.',
+    image: '/images/sliders.jpg',
+    fallbackImage: '/images/peri-peri-fries.jpg',
+    aspect: 'landscape',
+  },
+  {
+    id: 'look-9',
+    tag: 'CHAI TIME • 09',
+    title: 'BOMBAY MASALA & KESAR CHAI',
+    caption: 'Slow-simmered spiced cutting chai served steaming during 4 PM – 7 PM Sunset Hours.',
+    image: '/images/masala-chai.jpg',
+    fallbackImage: '/images/affogato.jpg',
+    aspect: 'landscape',
+  },
+  {
+    id: 'look-10',
+    tag: 'ANALOG SOUL • 10',
+    title: 'VINYL TURNTABLE & MEMORABILIA',
+    caption: 'Real grooves, warm stylus crackle & 1990s nostalgia spinning daily 11 AM – 11 PM.',
+    image: '/images/cafe-retro-wall.jpg',
+    fallbackImage: '/images/vinyl-wall.jpg',
+    aspect: 'landscape',
+  },
+];
+
+export interface ExperiencePillar {
+  number: string;
+  title: string;
+  subtitle: string;
+  description: string;
+  badge: string;
+}
+
+export const EXPERIENCE_PILLARS: ExperiencePillar[] = [
+  {
+    number: '01',
+    title: '100% PURE VEG & VEGAN KITCHEN',
+    subtitle: 'Zero Meat • Dedicated Prep • Jain Customizations',
+    description:
+      'Every single bake, burger, pasta, and dessert comes from a strict 100% pure-vegetarian kitchen with dedicated vegan plant-milk and Jain no-onion-no-garlic options.',
+    badge: 'PURE VEG CERTIFIED',
+  },
+  {
+    number: '02',
+    title: 'SPECIALTY COFFEE & ARTISANAL CHAI BAR',
+    subtitle: 'Chikmagalur Roast • Oat/Almond Milk • Kesar Chai',
+    description:
+      'From double-shot Espresso Affogato poured tableside over vanilla gelato to slow-simmered Bombay Masala Chai and 18-hour cold brew tonics.',
+    badge: 'BARISTA CRAFTED',
+  },
+  {
+    number: '03',
+    title: 'WEEKEND LIVE ACOUSTIC UNPLUGGED',
+    subtitle: 'Friday 8 PM Sets • Open Mic Saturdays',
+    description:
+      'Our wooden stage platform and acoustic guitar corner host Bhilai songwriters, indie bands, and nostalgic 90s Bollywood unplugged sing-alongs.',
+    badge: 'LIVE MUSIC STAGE',
+  },
+  {
+    number: '04',
+    title: 'LIVE CRICKET & FOOTBALL SCREENINGS',
+    subtitle: 'Big Screen Projector • Surround Commentary',
+    description:
+      'Cheer through IPL, ICC finals, and Premier League derbies on our projector screen with peri-peri nachos, sliders, and zero-wait booth service.',
+    badge: 'BIG SCREEN SPORTS',
+  },
 ];
 
 export interface StageEvent {
@@ -608,37 +897,115 @@ export interface StageEvent {
   time: string;
   title: string;
   performer: string;
-  type: 'LIVE ACOUSTIC' | 'SPORTS SCREENING' | 'VINYL JAM';
+  type: 'LIVE ACOUSTIC' | 'SPORTS SCREENING' | 'HAPPY HOURS';
   note: string;
 }
 
 export const STAGE_SCHEDULE: StageEvent[] = [
   {
     id: 'ev-1',
-    day: 'EVERY FRIDAY',
-    time: '7:30 PM – 10:30 PM',
-    title: 'UNPLUGGED 90S INDIPOP & BOLLYWOOD',
+    day: 'FRIDAY NIGHTS',
+    time: '8:00 PM ONWARDS',
+    title: 'UNPLUGGED ACOUSTIC & RETRO BOLLYWOOD JAM',
     performer: 'Bhilai Acoustic Collective (Green Guitar Stage)',
     type: 'LIVE ACOUSTIC',
-    note: 'Requests open for Lucky Ali, Euphoria & A.R. Rahman classics.',
+    note: 'Requests open for Lucky Ali, Euphoria, Silk Route & A.R. Rahman classics.',
   },
   {
     id: 'ev-2',
-    day: 'SATURDAY NIGHT',
-    time: '8:00 PM – 11:00 PM',
-    title: 'OPEN MIC & JAMMING SESSIONS',
-    performer: 'Student Bands & Local Songwriters',
-    type: 'VINYL JAM',
-    note: 'Plug into our emerald acoustic rig. Complimentary masala chai for performers.',
+    day: 'WEEKENDS & MATCH NIGHTS',
+    time: '7:00 PM ONWARDS',
+    title: 'LIVE CRICKET & PREMIER LEAGUE ON BIG SCREEN',
+    performer: 'HD Projector Lounge • Surround Sound',
+    type: 'SPORTS SCREENING',
+    note: 'Pair live overs with Loaded Cheese Garlic Bread, Veg Sliders & Cold Brew.',
   },
   {
     id: 'ev-3',
-    day: 'MATCH DAYS',
-    time: '7:00 PM ONWARDS',
-    title: 'BIG SCREEN CRICKET & UCL SCREENING',
-    performer: 'HD Projector Wall • Surround Commentary',
-    type: 'SPORTS SCREENING',
-    note: 'Pair live overs with Loaded Cheese Garlic Bread & Sliders.',
+    day: 'DAILY SUNSET HOURS',
+    time: '4:00 PM – 7:00 PM',
+    title: 'SUNSET CHAI & GARLIC BREAD HAPPY HOURS',
+    performer: 'All Indoor Booths & Fairy-Lit Patio',
+    type: 'HAPPY HOURS',
+    note: 'Special combo pricing on Bombay Masala Chai + Classic Cheese Garlic Bread.',
+  },
+];
+
+export interface CelebrationPackage {
+  id: string;
+  tag: string;
+  title: string;
+  capacity: string;
+  highlights: string[];
+}
+
+export const CELEBRATION_PACKAGES: CelebrationPackage[] = [
+  {
+    id: 'pkg-1',
+    tag: 'BIRTHDAYS & MILESTONES',
+    title: 'RETRO BIRTHDAY JAM & DECOR',
+    capacity: '8 – 25 GUESTS',
+    highlights: [
+      'Reserved Malgudi Leather Booth cluster or full Vinyl Wall zone',
+      'Custom 90s Polaroid backdrop, warm fairy lights & dedicated song playlist',
+      'Eggless designer cake coordination + curated pure-veg starter platters',
+    ],
+  },
+  {
+    id: 'pkg-2',
+    tag: 'PRIVATE DINING ROOM',
+    title: 'PRIVATE LOUNGE & COLLEGE REUNIONS',
+    capacity: '12 – 35 GUESTS',
+    highlights: [
+      'Enclosed AC private dining space with acoustic mic & projector access',
+      'Fixed per-head pure-veg & vegan buffet or à-la-carte table tabs',
+      'Complimentary Espresso Affogato or Masala Chai welcome round',
+    ],
+  },
+];
+
+export interface FaqItem {
+  id: string;
+  question: string;
+  answer: string;
+}
+
+export const FAQ_ITEMS: FaqItem[] = [
+  {
+    id: 'faq-1',
+    question: 'Is The 90’s Cafe 100% Pure Vegetarian?',
+    answer:
+      'Yes — 100% pure vegetarian. Our kitchen, ovens, fryers, and cold dessert prep are strictly meat-free and egg-free across every single menu item.',
+  },
+  {
+    id: 'faq-2',
+    question: 'Do you offer Vegan and Jain (no onion / no garlic) food options?',
+    answer:
+      'Absolutely! We stock Oat, Almond, and Soy milk for all coffees and affogatos, offer plant-based Buddha Bowls, Vegan Pesto toast, and Dark Fudge Avocado Mousse, and gladly customize pizzas, pastas, and fries for Jain preferences.',
+  },
+  {
+    id: 'faq-3',
+    question: 'Is parking available near Shivaji Chowk?',
+    answer:
+      'Yes, free dedicated two-wheeler and four-wheeler parking is available right outside the cafe in Nehru Nagar East.',
+  },
+  {
+    id: 'faq-4',
+    question: 'Do I need a table reservation for weekend evenings?',
+    answer:
+      'Walk-ins are always welcome daily from 11:00 AM to 11:00 PM, though we strongly recommend booking ahead via our Reserve page or WhatsApp (+91 77710 11990) for Friday live music nights, big-screen matches, and groups of 5+.',
+  },
+  {
+    id: 'faq-5',
+    question: 'Can we book the Private Dining Room for birthdays or college farewells?',
+    answer:
+      'Yes! Groups of 8 to 35 can reserve our Private Dining Room or booth clusters with custom decor, Polaroid photo corners, and curated vegetarian party combos.',
+  },
+  {
+    id: 'faq-6',
+    question: 'Do you offer takeaway and direct delivery in Bhilai?',
+    answer:
+      'Yes, you can pick up freshly baked garlic breads, pizzas, and cold brews at the counter or place a direct WhatsApp takeaway inquiry right from our Menu page.',
   },
 ];
 
@@ -706,7 +1073,7 @@ export const SCRAPBOOK_ITEMS: ScrapbookItem[] = [
     id: 'scrap-5',
     type: 'stamp',
     title: '100% PURE VEG',
-    caption: 'Zero meat. Zero compromise. Vegan friendly kitchen.',
+    caption: 'Zero meat. Zero egg. Vegan & Jain friendly kitchen.',
     tag: 'BHILAI • 490020',
     initialX: 470,
     initialY: 250,
@@ -732,9 +1099,9 @@ export const GUEST_REVIEWS: GuestReview[] = [
     handle: 'Nehru Nagar, Bhilai',
     rating: 5,
     quote:
-      'Walking past the vinyl wall and seeing the Malgudi mural felt like stepping straight into my childhood Sundays. The Espresso Affogato and Loaded Garlic Bread are unbeatable in Bhilai.',
-    ordered: 'Espresso Affogato + Cheese Garlic Bread',
-    date: 'TRACK REVIEW 01',
+      'Walking past the vinyl wall and seeing the Malgudi mural felt like stepping straight into my childhood Sundays. The Espresso Affogato and Loaded Cheese Garlic Bread are unbeatable in Bhilai.',
+    ordered: 'Espresso Affogato + Loaded Cheese Garlic Bread',
+    date: 'DINER REVIEW 01',
   },
   {
     id: 'rev-2',
@@ -742,9 +1109,9 @@ export const GUEST_REVIEWS: GuestReview[] = [
     handle: 'Civic Centre, Bhilai',
     rating: 5,
     quote:
-      'Finally a 100% pure veg spot with real soul. Friday night acoustic jamming with the green guitar on stage gave us goosebumps.',
+      'Finally a 100% pure veg spot with real soul. Friday night acoustic jamming with the green guitar on stage gave our whole college gang goosebumps.',
     ordered: '90s Veg Slider Platter + Bombay Masala Chai',
-    date: 'TRACK REVIEW 02',
+    date: 'DINER REVIEW 02',
   },
   {
     id: 'rev-3',
@@ -752,14 +1119,52 @@ export const GUEST_REVIEWS: GuestReview[] = [
     handle: 'Supela, Bhilai',
     rating: 5,
     quote:
-      'Super accommodating for vegan friends without losing that buttery 90s comfort vibe. Plus big-screen match nights here are always electric.',
-    ordered: 'Oat Milk Hazelnut Affogato + Vegan Pesto Loaf',
-    date: 'TRACK REVIEW 03',
+      'Super accommodating for vegan friends without losing that buttery 90s comfort vibe. Their Oat Milk Hazelnut Affogato and Vegan Buddha Bowl are genuinely chef-level.',
+    ordered: 'Oat Milk Hazelnut Affogato + Vegan Buddha Bowl',
+    date: 'DINER REVIEW 03',
+  },
+  {
+    id: 'rev-4',
+    guest: 'Siddharth Tiwari',
+    handle: 'Sector 10, Bhilai',
+    rating: 5,
+    quote:
+      'Hosted my sister’s birthday in the Private Dining Room — warm fairy lights, 90s Bollywood acoustic requests, and zero compromises on pure vegetarian hygiene.',
+    ordered: 'Wood-Fired Margherita + Hot Fudge Brownie Sundae',
+    date: 'DINER REVIEW 04',
+  },
+  {
+    id: 'rev-5',
+    guest: 'Priya & Family',
+    handle: 'Smriti Nagar, Bhilai',
+    rating: 5,
+    quote:
+      'Even our grandparents loved the Malgudi Days station wall and Jain-customized Arrabbiata pasta. Free parking right outside Shivaji Chowk makes family visits effortless.',
+    ordered: 'Jain Arrabbiata Penne + Kesar Masala Chai',
+    date: 'DINER REVIEW 05',
+  },
+  {
+    id: 'rev-6',
+    guest: 'Aryan Saxena',
+    handle: 'NIT / BIT Squad, Bhilai',
+    rating: 4,
+    quote:
+      'Match screening nights here are unmatched. Crisp projector, roaring crowd for every sixer, and hot Peri-Peri Cheese Fries delivered straight to our booth.',
+    ordered: 'Peri-Peri Cheese Fries + Biscoff Thick Shake',
+    date: 'DINER REVIEW 06',
   },
 ];
 
+export interface PanoramaHotspot {
+  id: string;
+  label: string;
+  detail: string;
+  position: [number, number, number];
+}
+
 export interface PanoramaView {
-  id: 'vinyl-stage' | 'malgudi-lounge';
+  id: 'vinyl-stage' | 'malgudi-lounge' | 'shivaji-map';
+  mode: 'pano' | 'map';
   tabLabel: string;
   title: string;
   subtitle: string;
@@ -771,13 +1176,15 @@ export interface PanoramaView {
   textureUrl: string;
   embedUrl: string;
   accentColor: string;
+  hotspots: PanoramaHotspot[];
 }
 
 export const PANORAMA_VIEWS: PanoramaView[] = [
   {
     id: 'vinyl-stage',
-    tabLabel: 'VIEW 01: VINYL & STAGE',
-    title: 'VINYL WALL & ACOUSTIC STAGE CORNER',
+    mode: 'pano',
+    tabLabel: '01 / VINYL & GUITAR STAGE',
+    title: 'VINYL WALL & ACOUSTIC GUITAR STAGE',
     subtitle: '24-frame vinyl wall, matte-black track lights, emerald guitar & walnut benches',
     panoId: 'CIHM0ogKEICAgIDx8ITGnwE',
     lat: 21.2094462,
@@ -789,12 +1196,27 @@ export const PANORAMA_VIEWS: PanoramaView[] = [
     embedUrl:
       'https://www.google.com/maps/embed?pb=!4v1700000000000!6m8!1m7!1sCIHM0ogKEICAgIDx8ITGnwE!2m2!1d21.2094462!2d81.3260196!3f101.76!4f1.98!5f0.7820865974627469',
     accentColor: '#1E5641',
+    hotspots: [
+      {
+        id: 'hs-vinyl',
+        label: 'VINYL RECORD WALL',
+        detail: '24 square-framed vinyl pressings & 90s legends',
+        position: [120, 18, -110],
+      },
+      {
+        id: 'hs-stage',
+        label: 'LIVE ACOUSTIC STAGE',
+        detail: 'Friday 8 PM unplugged & emerald acoustic guitar',
+        position: [-115, -10, -115],
+      },
+    ],
   },
   {
     id: 'malgudi-lounge',
-    tabLabel: 'VIEW 02: MALGUDI LOUNGE',
-    title: 'MALGUDI MURAL & SADDLE LEATHER BOOTHS',
-    subtitle: 'Hand-inked Swami kite mural, "ता ना ना..." motif & quilted cognac booths',
+    mode: 'pano',
+    tabLabel: '02 / MALGUDI MURAL LOUNGE',
+    title: 'MALGUDI DAYS MURAL & BOOTH SEATING',
+    subtitle: 'Hand-inked Swami kite sketch, "ता ना ना..." motif & quilted saddle-leather booths',
     panoId: 'CIHM0ogKEICAgIDx8ISlgAE',
     lat: 21.2093931,
     lng: 81.3261025,
@@ -805,5 +1227,36 @@ export const PANORAMA_VIEWS: PanoramaView[] = [
     embedUrl:
       'https://www.google.com/maps/embed?pb=!4v1700000000000!6m8!1m7!1sCIHM0ogKEICAgIDx8ISlgAE!2m2!1d21.2093931!2d81.3261025!3f347.18!4f-7.33!5f0.7820865974627469',
     accentColor: '#D93829',
+    hotspots: [
+      {
+        id: 'hs-malgudi',
+        label: 'MALGUDI STATION SKETCH',
+        detail: 'Hand-inked railway station & Postbox Red kite',
+        position: [40, 26, -155],
+      },
+      {
+        id: 'hs-booths',
+        label: 'QUILTED LEATHER BOOTHS',
+        detail: 'Saddle-leather AC seating for groups & dates',
+        position: [-95, -24, -125],
+      },
+    ],
+  },
+  {
+    id: 'shivaji-map',
+    mode: 'map',
+    tabLabel: '03 / CAFE AMBIENCE & STREET VIEW',
+    title: 'SHIVAJI CHOWK 3D MAP & STREET EXPLORER',
+    subtitle: "The 90's Cafe, Shivaji Chowk, Nehru Nagar East, Bhilai • Free Parking at Gate",
+    panoId: 'SHIVAJI-CHOWK-3D',
+    lat: 21.2096714,
+    lng: 81.3260478,
+    heading: 0,
+    pitch: 0,
+    textureUrl: '',
+    embedUrl:
+      'https://maps.google.com/maps?q=21.2096714,81.3260478+(The+90%27s+Cafe,+Shivaji+Chowk,+Bhilai)&t=k&z=19&output=embed',
+    accentColor: '#E59A3C',
+    hotspots: [],
   },
 ];

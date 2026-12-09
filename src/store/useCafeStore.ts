@@ -1,12 +1,13 @@
 import { create } from 'zustand';
 
 export type MenuCategory =
-  | 'ALL TRACKS'
+  | 'ALL'
   | 'COFFEE & AFFOGATO'
-  | 'GARLIC BREADS'
-  | 'FAST FOOD'
-  | 'DESSERTS'
-  | 'VEGAN';
+  | 'GARLIC BREADS & TOASTS'
+  | 'BURGERS & PLATTERS'
+  | 'PASTA & WOOD-FIRED'
+  | 'CHAI & SHAKES'
+  | 'DESSERTS & VEGAN';
 
 interface CafeState {
   nightMode: boolean;
@@ -16,6 +17,9 @@ interface CafeState {
   setActiveVinylId: (id: string | null) => void;
   activeCategory: MenuCategory;
   setActiveCategory: (category: MenuCategory) => void;
+  inquiryItems: string[];
+  toggleInquiryItem: (itemId: string) => void;
+  clearInquiry: () => void;
   audioEnabled: boolean;
   toggleAudio: () => void;
 }
@@ -35,8 +39,16 @@ export const useCafeStore = create<CafeState>((set) => ({
     }),
   activeVinylId: 'tile-2',
   setActiveVinylId: (id) => set({ activeVinylId: id }),
-  activeCategory: 'ALL TRACKS',
+  activeCategory: 'ALL',
   setActiveCategory: (activeCategory) => set({ activeCategory }),
+  inquiryItems: [],
+  toggleInquiryItem: (itemId) =>
+    set((state) => ({
+      inquiryItems: state.inquiryItems.includes(itemId)
+        ? state.inquiryItems.filter((id) => id !== itemId)
+        : [...state.inquiryItems, itemId],
+    })),
+  clearInquiry: () => set({ inquiryItems: [] }),
   audioEnabled: false,
   toggleAudio: () => set((state) => ({ audioEnabled: !state.audioEnabled })),
 }));

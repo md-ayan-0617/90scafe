@@ -86,7 +86,7 @@ export const ScrapbookBoard: React.FC = () => {
             <h2 className={styles.title}>
               DRAG, TOSS &amp; STACK
               <br />
-              CHAPTER 2 MEMORIES.
+              90S CAFE MEMORIES.
             </h2>
           </div>
 

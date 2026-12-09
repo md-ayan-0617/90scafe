@@ -206,7 +206,19 @@ a {
   width: 100%;
   max-width: var(--container-max);
   margin: 0 auto;
-  padding-inline: clamp(16px, 3vw, 40px);
+  padding-inline: 16px;
+}
+
+@media (min-width: 640px) {
+  .container {
+    padding-inline: 32px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .container {
+    padding-inline: clamp(40px, 5vw, 80px);
+  }
 }
 
 /* Disable custom / floating cursor previews on touch & smaller screens */

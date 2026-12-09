@@ -1,107 +1,106 @@
-import React from 'react';
-import { CAFE_INFO } from '../data/cafeData';
-import { ImageWithFallback } from '../components/artwork/ImageWithFallback';
+import React, { useState } from 'react';
+import { Link } from 'react-router-dom';
+import { ChevronDown, ChevronUp, Check } from 'lucide-react';
+import { CAFE_INFO, CELEBRATION_PACKAGES, FAQ_ITEMS } from '../data/cafeData';
 import { Cafe360Tour } from '../components/Cafe360Tour';
-import { ScrapbookBoard } from '../components/sections/ScrapbookBoard';
+import { LookbookSection } from '../components/sections/LookbookSection';
 import { AcousticStageSection } from '../components/sections/AcousticStageSection';
+import { ScrapbookBoard } from '../components/sections/ScrapbookBoard';
 import styles from './VibePage.module.css';
 
 export const VibePage: React.FC = () => {
+  const [openFaqId, setOpenFaqId] = useState<string | null>(FAQ_ITEMS[0]?.id ?? null);
+
   return (
     <div className={styles.page}>
       <section className={styles.heroBand}>
         <div className="container">
-          <div className={styles.kicker}>INSIDE CHAPTER 2 • REAL BHILAI INTERIORS</div>
-          <h1 className={styles.title}>THE 90S VIBE ARCHIVE.</h1>
+          <div className={styles.kicker}>INSIDE THE 90&apos;S CAFE • BHILAI</div>
+          <h1 className={styles.title}>THE 90S VIBE, LOOKBOOK &amp; HAPPENINGS.</h1>
           <p className={styles.lead}>
             From our 24-frame vinyl checkerboard wall and emerald-green acoustic stage to the
-            hand-inked Malgudi railway station mural above quilted cognac leather booths — every
-            corner of {CAFE_INFO.name} is built for unhurried conversation.
+            hand-inked Malgudi railway station mural, quilted AC leather booths, and fairy-lit
+            evening patio — explore every corner of {CAFE_INFO.name}.
           </p>
-
-          <div className={styles.galleryGrid}>
-            <article className={styles.galleryCard}>
-              <ImageWithFallback
-                src={CAFE_INFO.photoSlots.vinylWall}
-                alt="Vinyl wall and green acoustic guitar stage at The 90's Cafe Chapter 2"
-                fallbackTitle="VINYL WALL & GREEN GUITAR STAGE"
-                fallbackSubtitle="public/images/vinyl-wall.jpg"
-                className={styles.galleryImg}
-              />
-              <div className={styles.galleryBody}>
-                <div className="stamp-pill" style={{ marginBottom: '0.6rem' }}>
-                  ZONE 01 • MAIN WALL &amp; STAGE
-                </div>
-                <h2 className={styles.galleryTitle}>VINYL WALL &amp; WALNUT STAGE</h2>
-                <p className={styles.galleryText}>
-                  Matte-black track-lit ceiling shining over 3 rows of framed vinyl records and 90s
-                  Indian music legends, anchored by our wooden bench tables and live guitar corner.
-                </p>
-              </div>
-            </article>
-
-            <article className={styles.galleryCard}>
-              <ImageWithFallback
-                src={CAFE_INFO.photoSlots.malgudiMural}
-                alt="Malgudi Days hand-drawn wall mural and leather booths at The 90's Cafe Chapter 2"
-                fallbackTitle="MALGUDI STATION MURAL"
-                fallbackSubtitle="public/images/malgudi-mural.jpg"
-                className={styles.galleryImg}
-              />
-              <div className={styles.galleryBody}>
-                <div className="stamp-pill stamp-pill--red" style={{ marginBottom: '0.6rem' }}>
-                  ZONE 02 • MALGUDI BOOTHS
-                </div>
-                <h2 className={styles.galleryTitle}>MALGUDI INK MURAL &amp; BOOTHS</h2>
-                <p className={styles.galleryText}>
-                  Swami&apos;s red kite, Malgudi station clock, and &ldquo;ता ना ना ताना ना ना...&rdquo;
-                  drawn directly in crisp black ink above quilted cognac saddle-leather seating.
-                </p>
-              </div>
-            </article>
-          </div>
         </div>
       </section>
 
-      <section className={styles.amenitiesBand}>
-        <div className="container">
-          <div className={styles.amenitiesGrid}>
-            <div className={styles.amenityBox}>
-              <div className={styles.amenityTag}>SEATING</div>
-              <h3 className={styles.amenityTitle}>INDOOR &amp; GROUP BOOTHS</h3>
-              <p className={styles.amenityDesc}>
-                Walnut bench tables for quick espresso dates plus quilted leather booths for
-                birthdays.
-              </p>
-            </div>
-            <div className={styles.amenityBox}>
-              <div className={styles.amenityTag}>MATCH NIGHTS</div>
-              <h3 className={styles.amenityTitle}>SPORTS SCREENING</h3>
-              <p className={styles.amenityDesc}>
-                Big-screen cricket and football screenings paired with pure-veg platters.
-              </p>
-            </div>
-            <div className={styles.amenityBox}>
-              <div className={styles.amenityTag}>CONVENIENCE</div>
-              <h3 className={styles.amenityTitle}>FREE PARKING</h3>
-              <p className={styles.amenityDesc}>
-                Hassle-free parking right at Shivaji Chowk, Nehru Nagar East.
-              </p>
-            </div>
-            <div className={styles.amenityBox}>
-              <div className={styles.amenityTag}>ACCESSIBILITY</div>
-              <h3 className={styles.amenityTitle}>WHEELCHAIR ACCESSIBLE</h3>
-              <p className={styles.amenityDesc}>
-                Step-friendly layout and wide aisle clearance for every guest.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
+      {/* Multi-Photo Editorial Lookbook (All 10 Photos) */}
+      <LookbookSection
+        kicker="EDITORIAL LOOKBOOK • 10 REAL SPACES & PLATES"
+        title="AC LOUNGE, PATIO & KITCHEN POUR."
+      />
 
+      {/* 360° Cafe Tour */}
       <Cafe360Tour enablePin={false} />
-      <ScrapbookBoard />
+
+      {/* Weekly Happenings Schedule */}
       <AcousticStageSection />
+
+      {/* Celebrations & Private Dining Packages */}
+      <section className={styles.packagesBand} aria-label="Celebrations and Private Dining">
+        <div className="container">
+          <div className={styles.kicker}>HOST YOUR CREW • PRIVATE DINING &amp; BIRTHDAYS</div>
+          <h2 className={styles.sectionTitle}>CELEBRATIONS &amp; PRIVATE DINING PACKAGES.</h2>
+
+          <div className={styles.packagesGrid}>
+            {CELEBRATION_PACKAGES.map((pkg) => (
+              <article key={pkg.id} className={styles.packageCard}>
+                <div>
+                  <div className={styles.pkgMeta}>
+                    <span>{pkg.tag}</span>
+                    <span className="stamp-pill stamp-pill--green">{pkg.capacity}</span>
+                  </div>
+                  <h3 className={styles.pkgTitle}>{pkg.title}</h3>
+                  <ul className={styles.pkgList}>
+                    {pkg.highlights.map((h) => (
+                      <li key={h} style={{ display: 'flex', gap: '0.5rem', alignItems: 'flex-start' }}>
+                        <Check size={16} color="#1E5641" style={{ flexShrink: 0, marginTop: 3 }} />
+                        <span>{h}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                <Link to="/reserve" className={styles.pkgCta}>
+                  INQUIRE FOR PRIVATE BOOKING ↗
+                </Link>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Draggable 90s Scrapbook / Polaroid Grid */}
+      <ScrapbookBoard />
+
+      {/* Comprehensive FAQ Accordion */}
+      <section className={styles.faqBand} aria-label="Frequently Asked Questions">
+        <div className="container">
+          <div className={styles.kicker}>GOOD TO KNOW • KITCHEN &amp; BOOKING POLICY</div>
+          <h2 className={styles.sectionTitle}>FREQUENTLY ASKED QUESTIONS.</h2>
+
+          <div className={styles.faqList}>
+            {FAQ_ITEMS.map((faq) => {
+              const isOpen = openFaqId === faq.id;
+              return (
+                <div key={faq.id} className={styles.faqItem}>
+                  <button
+                    type="button"
+                    className={styles.faqBtn}
+                    aria-expanded={isOpen}
+                    onClick={() => setOpenFaqId(isOpen ? null : faq.id)}
+                  >
+                    <span>{faq.question}</span>
+                    {isOpen ? <ChevronUp size={18} /> : <ChevronDown size={18} />}
+                  </button>
+                  {isOpen && <div className={styles.faqAnswer}>{faq.answer}</div>}
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </section>
     </div>
   );
 };

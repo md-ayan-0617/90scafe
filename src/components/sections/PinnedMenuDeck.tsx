@@ -8,7 +8,7 @@ import styles from './PinnedMenuDeck.module.css';
 
 gsap.registerPlugin(ScrollTrigger);
 
-const SIGNATURE_TRACKS = MENU_ITEMS.filter((item) => item.isSignature).slice(0, 4);
+const SIGNATURE_TRACKS = MENU_ITEMS.filter((item) => item.isSignature).slice(0, 6);
 
 export const PinnedMenuDeck: React.FC = () => {
   const sectionRef = useRef<HTMLElement>(null);
@@ -26,11 +26,10 @@ export const PinnedMenuDeck: React.FC = () => {
 
     const ctx = gsap.context(() => {
       mm.add('(min-width: 1024px)', () => {
-        // Effect 3: Pinned Signature Menu Vinyl Deck
         ScrollTrigger.create({
           trigger: pinRef.current,
           start: 'top top',
-          end: '+=1900',
+          end: '+=2400',
           pin: true,
           scrub: 0.6,
           onUpdate: (self) => {
@@ -40,7 +39,7 @@ export const PinnedMenuDeck: React.FC = () => {
             );
             setActiveIndex(idx);
             if (discRef.current) {
-              gsap.set(discRef.current, { rotation: self.progress * 540 });
+              gsap.set(discRef.current, { rotation: self.progress * 720 });
             }
           },
         });
@@ -54,13 +53,13 @@ export const PinnedMenuDeck: React.FC = () => {
   }, []);
 
   return (
-    <section ref={sectionRef} className={styles.section} aria-label="Pinned Signature Menu Vinyl Deck">
+    <section ref={sectionRef} className={styles.section} aria-label="Signature Dishes Showcase">
       <div ref={pinRef} className={styles.pinWrapper}>
         <div className="container">
           <div className={styles.splitGrid}>
             <div className={styles.leftDeck}>
               <div>
-                <div className={styles.kicker}>03 / SIDE A — SIGNATURE TRACKLIST</div>
+                <div className={styles.kicker}>03 / SIDE A — 6 SIGNATURE BESTSELLERS</div>
                 <h2 className={styles.heading}>
                   SPIN THE MENU.
                   <br />
@@ -95,7 +94,6 @@ export const PinnedMenuDeck: React.FC = () => {
                       strokeWidth="1.2"
                     />
                   ))}
-                  {/* Dynamic Label Color per Signature Track */}
                   <circle cx="120" cy="120" r="42" fill={activeDish.accentColor} />
                   <circle
                     cx="120"
@@ -141,14 +139,16 @@ export const PinnedMenuDeck: React.FC = () => {
                       idx === activeIndex ? styles.trackBtnActive : ''
                     }`}
                   >
-                    <div className={styles.trackNo}>{track.trackNo}</div>
+                    <div className={styles.trackNo}>
+                      {track.trackNo} • {track.profileTag}
+                    </div>
                     <div className={styles.trackName}>{track.name}</div>
                   </button>
                 ))}
               </div>
             </div>
 
-            {/* Right High-Contrast Flash Dish Card */}
+            {/* Right High-Contrast Food Photo Dish Card */}
             <div className={styles.rightCard}>
               <div className={styles.dishFrame}>
                 <DishVisual item={activeDish} />
@@ -160,6 +160,17 @@ export const PinnedMenuDeck: React.FC = () => {
               </div>
 
               <p className={styles.dishDesc}>{activeDish.description}</p>
+
+              <p
+                style={{
+                  fontFamily: 'var(--font-mono)',
+                  fontSize: '0.74rem',
+                  color: 'var(--accent-green)',
+                  marginBottom: '1rem',
+                }}
+              >
+                TASTING NOTES: {activeDish.tastingNotes}
+              </p>
 
               <div className={styles.tagRow}>
                 <div className={styles.tags}>
@@ -173,7 +184,7 @@ export const PinnedMenuDeck: React.FC = () => {
                   ))}
                 </div>
                 <Link to="/menu" className={styles.allMenuLink}>
-                  FULL MENU (14 TRACKS) ↗
+                  FULL MENU ({MENU_ITEMS.length} TRACKS) ↗
                 </Link>
               </div>
             </div>

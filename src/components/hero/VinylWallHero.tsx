@@ -190,7 +190,9 @@ export const VinylWallHero: React.FC = () => {
           <span>ता ना ना ताना ना ना ना...</span>
           <span className={styles.motifSub}>• SIDE A / VINYL WALL</span>
         </div>
-        <div className={styles.motifSub}>{CAFE_INFO.landmark.toUpperCase()}</div>
+        <div className={styles.motifSub}>
+          OPEN TODAY: 11:00 AM – 11:00 PM • SHIVAJI CHOWK, BHILAI
+        </div>
       </div>
 
       {/* Centerpiece 3-Row Checkerboard Wall */}

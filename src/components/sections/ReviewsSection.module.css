@@ -29,51 +29,29 @@
   text-transform: uppercase;
 }
 
-.layoutGrid {
-  display: grid;
-  grid-template-columns: 0.95fr 1.25fr;
-  gap: 2rem;
-  align-items: stretch;
-}
-
-.photoCard {
-  border: 3px solid var(--border-ink);
-  box-shadow: var(--shadow-ink);
-  background: #141414;
-  color: #f2efe9;
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
-}
-
-.wallPhoto {
-  width: 100%;
-  flex: 1;
-  min-height: 320px;
-  object-fit: cover;
-}
-
-.photoFooter {
-  padding: 1rem 1.2rem;
-  border-top: 2px solid #2b2926;
+.ratingBadge {
   font-family: var(--font-mono);
-  font-size: 0.72rem;
-  display: flex;
-  justify-content: space-between;
-  gap: 0.75rem;
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+  margin-top: 0.55rem;
 }
 
-.reviewsStack {
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
+.reviewsGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  gap: 1.25rem;
+  margin-bottom: 2.5rem;
 }
 
 .reviewCard {
   border: 2.5px solid var(--border-ink);
   background: var(--bg-card);
   box-shadow: var(--shadow-ink);
-  padding: 1.25rem;
+  padding: 1.35rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
 }
 
 .reviewMeta {
@@ -85,7 +63,7 @@
   font-family: var(--font-mono);
   font-size: 0.7rem;
   color: var(--accent-red);
-  margin-bottom: 0.55rem;
+  margin-bottom: 0.65rem;
 }
 
 .stars {
@@ -95,25 +73,51 @@
 }
 
 .quote {
-  font-size: 0.98rem;
+  font-size: 0.95rem;
   line-height: 1.6;
-  margin-bottom: 0.85rem;
+  margin-bottom: 1rem;
 }
 
 .guestRow {
   display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  flex-wrap: wrap;
-  gap: 0.5rem;
+  flex-direction: column;
+  gap: 0.25rem;
   border-top: 1.5px solid var(--border-ink);
   padding-top: 0.65rem;
   font-family: var(--font-mono);
   font-size: 0.72rem;
 }
 
-@media (max-width: 920px) {
-  .layoutGrid {
-    grid-template-columns: 1fr;
-  }
+.amenitiesBar {
+  border: 3px solid var(--border-ink);
+  background: #141414;
+  color: #f2efe9;
+  padding: 1.35rem;
+  box-shadow: var(--shadow-ink);
+}
+
+.amenitiesTitle {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  color: #e59a3c;
+  margin-bottom: 0.85rem;
+}
+
+.amenitiesGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 0.75rem;
+}
+
+.amenityChip {
+  border: 1.5px solid #3c3834;
+  background: #1d1c1a;
+  padding: 0.65rem 0.85rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
 }

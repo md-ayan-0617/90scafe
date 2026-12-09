@@ -92,7 +92,7 @@ export const MalgudiMuralSection: React.FC = () => {
             <div className={styles.photoOverlay}>
               <ImageWithFallback
                 src={CAFE_INFO.photoSlots.malgudiMural}
-                alt="The 90's Cafe Chapter 2 hand-drawn Malgudi Days wall mural in Bhilai"
+                alt="The 90's Cafe hand-drawn Malgudi Days wall mural in Bhilai"
                 fallbackTitle="MALGUDI STATION MURAL"
                 fallbackSubtitle="Drop real cafe photo at public/images/malgudi-mural.jpg"
                 className={styles.photoImg}
@@ -257,6 +257,73 @@ export const MalgudiMuralSection: React.FC = () => {
         </div>
       </div>
 
+      {/* Our Story & Kitchen Philosophy */}
+      <div
+        className="container"
+        style={{
+          paddingBlock: 'clamp(1.75rem, 3.5vw, 2.75rem)',
+          display: 'grid',
+          gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))',
+          gap: '1.25rem',
+        }}
+      >
+        <div className="ink-box" style={{ padding: '1.25rem' }}>
+          <div
+            style={{
+              fontFamily: 'var(--font-mono)',
+              fontSize: '0.7rem',
+              fontWeight: 700,
+              color: 'var(--accent-red)',
+              marginBottom: '0.35rem',
+            }}
+          >
+            OUR STORY • BHILAI
+          </div>
+          <h3
+            style={{
+              fontFamily: 'var(--font-display)',
+              fontSize: '1.2rem',
+              fontWeight: 900,
+              marginBottom: '0.45rem',
+            }}
+          >
+            WHERE 1990S NOSTALGIA MEETS PURE VEG COMFORT.
+          </h3>
+          <p style={{ fontSize: '0.92rem', color: 'var(--text-secondary)', lineHeight: 1.6 }}>
+            Built around hand-drawn Malgudi Days station stories, Doordarshan evenings, and analog
+            vinyl pressings, The 90&apos;s Cafe is Bhilai&apos;s cozy pure-vegetarian living room.
+          </p>
+        </div>
+
+        <div className="ink-box" style={{ padding: '1.25rem' }}>
+          <div
+            style={{
+              fontFamily: 'var(--font-mono)',
+              fontSize: '0.7rem',
+              fontWeight: 700,
+              color: 'var(--accent-green)',
+              marginBottom: '0.35rem',
+            }}
+          >
+            KITCHEN PHILOSOPHY
+          </div>
+          <h3
+            style={{
+              fontFamily: 'var(--font-display)',
+              fontSize: '1.2rem',
+              fontWeight: 900,
+              marginBottom: '0.45rem',
+            }}
+          >
+            FRESHLY BAKED BREADS. ZERO PRESERVATIVES.
+          </h3>
+          <p style={{ fontSize: '0.92rem', color: 'var(--text-secondary)', lineHeight: 1.6 }}>
+            Every sourdough garlic loaf is blistered to order, sauces are slow-simmered in-house,
+            and our espresso is pulled fresh from single-origin Chikmagalur dark-roast beans.
+          </p>
+        </div>
+      </div>
+
       {/* Physical Cafe Seating Bar: Black Backrests + Quilted Saddle Leather */}
       <div className={styles.benchRow}>
         <div className={`container ${styles.backrests}`} aria-hidden="true">
@@ -267,7 +334,7 @@ export const MalgudiMuralSection: React.FC = () => {
         <div className={`leather-quilted ${styles.leatherSeat}`}>
           <div className={`container ${styles.seatMeta}`}>
             <span>QUILTED SADDLE LEATHER BOOTHS • HAND-DRAWN BY LOCAL ARTISTS</span>
-            <span>POSTBOX RED KITE EDITION • BHILAI CHAPTER 2</span>
+            <span>POSTBOX RED KITE EDITION • THE 90&apos;S CAFE BHILAI</span>
           </div>
         </div>
       </div>

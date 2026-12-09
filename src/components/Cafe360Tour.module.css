@@ -45,25 +45,25 @@
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 0.85rem;
+  gap: 0.75rem;
   margin-bottom: 1rem;
 }
 
 .tabs {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.65rem;
+  gap: 0.6rem;
 }
 
 .tabBtn {
   display: inline-flex;
   align-items: center;
-  gap: 0.55rem;
+  gap: 0.5rem;
   font-family: var(--font-mono);
-  font-size: 0.74rem;
+  font-size: 0.72rem;
   font-weight: 700;
-  letter-spacing: 0.06em;
-  padding: 0.65rem 1rem;
+  letter-spacing: 0.05em;
+  padding: 0.6rem 0.95rem;
   min-height: 44px;
   border: 2.5px solid var(--border-ink);
   background: var(--bg-card);
@@ -84,8 +84,8 @@
 }
 
 .cassetteReel {
-  width: 12px;
-  height: 12px;
+  width: 11px;
+  height: 11px;
   border-radius: 50%;
   border: 2px dashed currentColor;
   flex-shrink: 0;
@@ -95,6 +95,12 @@
   background: var(--malgudi-red);
   border-style: solid;
   border-color: #f2efe9;
+}
+
+.rightActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
 }
 
 .modePillBtn {
@@ -110,17 +116,24 @@
   background: var(--bg-card);
   color: var(--text-primary);
   cursor: pointer;
+  text-decoration: none;
 }
 
 .modePillBtn:hover {
   border-color: var(--malgudi-red);
 }
 
+.directionsBtn {
+  background: var(--malgudi-red);
+  color: #ffffff;
+  border-color: #141414;
+}
+
 /* 360 Viewport Frame */
 .viewportShell {
   position: relative;
   width: 100%;
-  height: clamp(460px, 72vh, 720px);
+  height: clamp(500px, 76vh, 82vh);
   border: 4px solid #141414;
   box-shadow: var(--shadow-ink);
   background: #111111;
@@ -148,21 +161,45 @@
   display: block;
 }
 
-/* VHS Scanline Flash Overlay on Room Switch */
+/* 3D Floating Hotspots */
+.hotspotTag {
+  background: rgba(17, 17, 17, 0.9);
+  color: #f2efe9;
+  border: 2px solid #e59a3c;
+  padding: 0.38rem 0.65rem;
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+  pointer-events: auto;
+  box-shadow: 3px 3px 0 #141414;
+}
+
+.hotspotTitle {
+  color: #e59a3c;
+  font-weight: 700;
+  display: block;
+}
+
+.hotspotDetail {
+  font-size: 0.56rem;
+  color: #cfc9bd;
+}
+
+/* VHS Scanline Flash Overlay on Room Switch (0.35s) */
 .vhsFlash {
   position: absolute;
   inset: 0;
   pointer-events: none;
   z-index: 12;
   opacity: 0;
-  background:
-    repeating-linear-gradient(
-      0deg,
-      rgba(255, 255, 255, 0.16) 0px,
-      rgba(255, 255, 255, 0.16) 2px,
-      rgba(17, 17, 17, 0.35) 2px,
-      rgba(17, 17, 17, 0.35) 5px
-    );
+  background: repeating-linear-gradient(
+    0deg,
+    rgba(255, 255, 255, 0.2) 0px,
+    rgba(255, 255, 255, 0.2) 2px,
+    rgba(17, 17, 17, 0.45) 2px,
+    rgba(17, 17, 17, 0.45) 5px
+  );
 }
 
 /* Retro Camera Viewfinder HUD Overlay */
@@ -235,7 +272,7 @@
 }
 
 .hudPill {
-  background: rgba(17, 17, 17, 0.84);
+  background: rgba(17, 17, 17, 0.86);
   border: 1.5px solid rgba(242, 239, 233, 0.45);
   padding: 0.35rem 0.65rem;
   font-size: 0.68rem;
@@ -262,7 +299,7 @@
 }
 
 .hintBanner {
-  background: rgba(17, 17, 17, 0.88);
+  background: rgba(17, 17, 17, 0.9);
   border: 1.5px solid #e59a3c;
   color: #f9d99a;
   padding: 0.4rem 0.75rem;
@@ -302,14 +339,15 @@
     min-height: auto;
   }
   .viewportShell {
-    height: 65vh;
+    height: 62vh;
     min-height: 360px;
     max-height: 540px;
   }
 }
 
-@media (max-width: 600px) {
-  .tabs {
+@media (max-width: 640px) {
+  .tabs,
+  .rightActions {
     width: 100%;
   }
   .tabBtn,

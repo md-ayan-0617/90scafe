@@ -25,11 +25,11 @@ export const NotFoundPage: React.FC = () => {
           <path d="M84 22 L66 52" stroke="#F2EFE9" strokeWidth="2.5" strokeLinecap="round" />
         </svg>
 
-        <div className={styles.code}>ERROR 404 • NEEDLE SKIPPED</div>
-        <h1 className={styles.title}>TRACK NOT FOUND / FLIP TO SIDE B</h1>
+        <div className={styles.code}>ERROR 404 • STATIC ON CHANNEL</div>
+        <h1 className={styles.title}>NO SIGNAL / FLIP TO SIDE B</h1>
         <p className={styles.text}>
-          Looks like this groove doesn&apos;t exist on our pressing. Drop back onto the main Vinyl
-          Wall or browse our 100% Pure Veg Menu.
+          Looks like this groove doesn&apos;t exist on our vinyl pressing. Drop back onto the main
+          Vinyl Wall or browse our 100% Pure Veg Menu.
         </p>
 
         <Link to="/" className={styles.homeBtn}>

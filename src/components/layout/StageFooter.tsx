@@ -137,12 +137,12 @@ export const StageFooter: React.FC = () => {
         {/* Effect 10: Giant Stretching Wordmark */}
         <div className={styles.wordmarkWrap}>
           <div ref={wordmarkRef} className={styles.giantWordmark}>
-            THE 90&apos;S CAFE <span>—</span> CHAPTER 2
+            THE 90&apos;S CAFE <span>•</span> BHILAI
           </div>
         </div>
 
         <div className={styles.bottomBar}>
-          <span>ता ना ना ताना ना ना ना... • SERVING 90S MEMORIES</span>
+          <span>ता ना ना ताना ना ना ना... • WE SERVE 90S MEMORIES</span>
           <span>{CAFE_INFO.coordinates}</span>
           <span>© {new Date().getFullYear()} {CAFE_INFO.name.toUpperCase()}</span>
         </div>

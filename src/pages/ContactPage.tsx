@@ -1,5 +1,5 @@
 import React from 'react';
-import { MapPin, Phone, Clock, Navigation, MessageCircle } from 'lucide-react';
+import { MapPin, Phone, Clock, Navigation, MessageCircle, Compass } from 'lucide-react';
 import { CAFE_INFO } from '../data/cafeData';
 import styles from './ContactPage.module.css';
 
@@ -7,12 +7,14 @@ export const ContactPage: React.FC = () => {
   const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
     `${CAFE_INFO.name} ${CAFE_INFO.address}`
   )}`;
+  const embedMapUrl =
+    'https://maps.google.com/maps?q=21.2096714,81.3260478+(The+90%27s+Cafe,+Shivaji+Chowk,+Bhilai)&t=&z=17&output=embed';
 
   return (
     <section className={styles.page}>
       <div className="container">
         <div className={styles.kicker}>STATION COORDINATES • BHILAI</div>
-        <h1 className={styles.title}>FIND SHIVAJI CHOWK.</h1>
+        <h1 className={styles.title}>FIND US AT SHIVAJI CHOWK.</h1>
 
         <div className={styles.grid}>
           <div className={styles.detailsCard}>
@@ -22,6 +24,11 @@ export const ContactPage: React.FC = () => {
                   <MapPin size={14} /> ADDRESS
                 </div>
                 <div className={styles.blockValue}>{CAFE_INFO.address}</div>
+                <p className={styles.noteText}>
+                  <strong>Landmark Directions:</strong> Just off Nehru Nagar Square along the main
+                  Civic Centre – Nehru Nagar East route at Shivaji Chowk. Look for our matte-black
+                  facade and warm tungsten track lights.
+                </p>
               </div>
 
               <div className={styles.block} style={{ marginTop: '1rem' }}>
@@ -29,6 +36,10 @@ export const ContactPage: React.FC = () => {
                   <Clock size={14} /> OPENING HOURS
                 </div>
                 <div className={styles.blockValue}>{CAFE_INFO.timings}</div>
+                <p className={styles.noteText}>
+                  Daily Sunset Chai &amp; Garlic Bread Happy Hours: 4:00 PM – 7:00 PM. Friday
+                  Acoustic Jam: 8:00 PM onwards.
+                </p>
               </div>
 
               <div className={styles.block} style={{ marginTop: '1rem' }}>
@@ -39,8 +50,13 @@ export const ContactPage: React.FC = () => {
               </div>
 
               <div style={{ marginTop: '1rem', fontFamily: 'var(--font-mono)', fontSize: '0.76rem' }}>
-                AMENITIES: 100% Pure Vegetarian • Vegan Options • Free Parking • Wheelchair
-                Accessible • Live Music &amp; Sports Screening
+                <div className={styles.blockLabel}>
+                  <Compass size={14} /> PARKING &amp; ACCESSIBILITY
+                </div>
+                <div>
+                  Free dedicated 2-wheeler &amp; car parking right outside the gate • Wheelchair
+                  accessible ground entry • High-speed Wi-Fi • UPI, Cards &amp; NFC accepted.
+                </div>
               </div>
             </div>
 
@@ -60,43 +76,19 @@ export const ContactPage: React.FC = () => {
           </div>
 
           <div className={styles.mapCard}>
-            <div className={styles.mapGridBg}>
-              <div className={styles.pinPulse}>
-                <MapPin size={26} color="#FFFFFF" />
-              </div>
-              <div style={{ fontFamily: 'var(--font-mono)', fontSize: '0.72rem', color: '#E59A3C' }}>
-                {CAFE_INFO.coordinates}
-              </div>
-              <div
-                style={{
-                  fontFamily: 'var(--font-display)',
-                  fontSize: '1.5rem',
-                  fontWeight: 900,
-                  marginTop: '0.35rem',
-                }}
-              >
-                {CAFE_INFO.name.toUpperCase()}
-              </div>
-              <div style={{ fontSize: '0.88rem', color: '#CFC9BD', marginTop: '0.3rem' }}>
-                Shivaji Chowk, Nehru Nagar East • Bhilai
-              </div>
+            <iframe
+              src={embedMapUrl}
+              title="The 90's Cafe Shivaji Chowk Bhilai Google Map"
+              className={styles.mapFrame}
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+            />
 
+            <div className={styles.mapFooter}>
+              <span>{CAFE_INFO.coordinates}</span>
               <a href={mapsUrl} target="_blank" rel="noreferrer" className={styles.mapLink}>
                 <Navigation size={14} /> OPEN IN GOOGLE MAPS ↗
               </a>
-            </div>
-
-            <div
-              style={{
-                display: 'flex',
-                justifyContent: 'space-between',
-                fontFamily: 'var(--font-mono)',
-                fontSize: '0.7rem',
-                color: '#CFC9BD',
-              }}
-            >
-              <span>FREE PARKING AT GATE</span>
-              <span>WHEELCHAIR FRIENDLY ENTRY</span>
             </div>
           </div>
         </div>

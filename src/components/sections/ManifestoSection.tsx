@@ -1,6 +1,7 @@
 import React, { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { EXPERIENCE_PILLARS } from '../../data/cafeData';
 import styles from './ManifestoSection.module.css';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -79,7 +80,7 @@ export const ManifestoSection: React.FC = () => {
 
       {/* Effect 7: Scroll-Scrubbed Manifesto Fill */}
       <div className={`container ${styles.manifestoWrap} js-manifesto-trigger`}>
-        <div className={styles.kicker}>04 / THE CHAPTER 2 MANIFESTO</div>
+        <div className={styles.kicker}>04 / THE 90&apos;S CAFE MANIFESTO</div>
         <h2 className={styles.statement}>
           {WORDS.map((w, idx) => (
             <span key={idx} className={styles.wordOutline}>
@@ -101,30 +102,26 @@ export const ManifestoSection: React.FC = () => {
         </h2>
 
         <div className={styles.subGrid}>
-          <div className={styles.pillarCard}>
-            <div className={styles.pillarNum}>STAMP 01</div>
-            <h3 className={styles.pillarTitle}>100% PURE VEGETARIAN</h3>
-            <p className={styles.pillarText}>
-              Separate prep, pure veg kitchen, and dedicated plant-based vegan affogatos, pestos,
-              and dark chocolate desserts.
-            </p>
-          </div>
-          <div className={styles.pillarCard}>
-            <div className={styles.pillarNum}>STAMP 02</div>
-            <h3 className={styles.pillarTitle}>AFFOGATO &amp; GARLIC BREADS</h3>
-            <p className={styles.pillarText}>
-              Chikmagalur espresso poured tableside over vanilla gelato alongside blistered cheesy
-              garlic loaves.
-            </p>
-          </div>
-          <div className={styles.pillarCard}>
-            <div className={styles.pillarNum}>STAMP 03</div>
-            <h3 className={styles.pillarTitle}>WHEELCHAIR &amp; FREE PARKING</h3>
-            <p className={styles.pillarText}>
-              Easy ground-access seating at Shivaji Chowk, Nehru Nagar East with dedicated free
-              parking for bikes and cars.
-            </p>
-          </div>
+          {EXPERIENCE_PILLARS.map((pillar) => (
+            <div key={pillar.number} className={styles.pillarCard}>
+              <div className={styles.pillarNum}>
+                {pillar.number} / {pillar.badge}
+              </div>
+              <h3 className={styles.pillarTitle}>{pillar.title}</h3>
+              <div
+                style={{
+                  fontFamily: 'var(--font-mono)',
+                  fontSize: '0.7rem',
+                  color: 'var(--accent-green)',
+                  marginBottom: '0.45rem',
+                  fontWeight: 700,
+                }}
+              >
+                {pillar.subtitle}
+              </div>
+              <p className={styles.pillarText}>{pillar.description}</p>
+            </div>
+          ))}
         </div>
       </div>
     </section>

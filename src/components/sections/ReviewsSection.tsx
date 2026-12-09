@@ -2,9 +2,8 @@ import React, { useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { Star } from 'lucide-react';
+import { Check, Star } from 'lucide-react';
 import { CAFE_INFO, GUEST_REVIEWS } from '../../data/cafeData';
-import { ImageWithFallback } from '../artwork/ImageWithFallback';
 import styles from './ReviewsSection.module.css';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -21,7 +20,7 @@ export const ReviewsSection: React.FC = () => {
         y: 24,
         opacity: 0,
         duration: 0.55,
-        stagger: 0.12,
+        stagger: 0.08,
         ease: 'power3.out',
         scrollTrigger: {
           trigger: sectionRef.current,
@@ -35,41 +34,30 @@ export const ReviewsSection: React.FC = () => {
   }, []);
 
   return (
-    <section ref={sectionRef} className={styles.section} aria-label="Bhilai Guest Reviews">
+    <section ref={sectionRef} className={styles.section} aria-label="Bhilai Diner Reviews">
       <div className="container">
         <div className="ink-divider" style={{ marginBottom: '2.25rem' }} aria-hidden="true" />
         <div className={styles.headerRow}>
           <div>
-            <div className={styles.kicker}>06 / BHILAI LINER NOTES</div>
+            <div className={styles.kicker}>06 / DINER REVIEWS WALL • BHILAI</div>
             <h2 className={styles.title}>
               STORIES FROM
               <br />
               SHIVAJI CHOWK.
             </h2>
+            <div className={styles.ratingBadge}>
+              RATED {CAFE_INFO.rating} ACROSS {CAFE_INFO.reviewCount.toUpperCase()} IN BHILAI
+            </div>
           </div>
           <Link to="/reserve" className="stamp-pill stamp-pill--red">
             BOOK A BOOTH OR BIRTHDAY JAM ↗
           </Link>
         </div>
 
-        <div className={styles.layoutGrid}>
-          <div className={`${styles.photoCard} frame-4px`}>
-            <ImageWithFallback
-              src={CAFE_INFO.photoSlots.vinylWall}
-              alt="Real interior of The 90's Cafe Chapter 2 showing the vinyl wall and green acoustic guitar stage"
-              fallbackTitle="VINYL WALL & GREEN GUITAR STAGE"
-              fallbackSubtitle="public/images/vinyl-wall.jpg"
-              className={styles.wallPhoto}
-            />
-            <div className={styles.photoFooter}>
-              <span>REAL INTERIOR • VINYL WALL &amp; STAGE</span>
-              <span style={{ color: '#E59A3C' }}>BHILAI, CG</span>
-            </div>
-          </div>
-
-          <div className={styles.reviewsStack}>
-            {GUEST_REVIEWS.map((rev) => (
-              <article key={rev.id} className={`js-review-card ${styles.reviewCard}`}>
+        <div className={styles.reviewsGrid}>
+          {GUEST_REVIEWS.map((rev) => (
+            <article key={rev.id} className={`js-review-card ${styles.reviewCard}`}>
+              <div>
                 <div className={styles.reviewMeta}>
                   <span>{rev.date}</span>
                   <span className={styles.stars} aria-label={`${rev.rating} out of 5 stars`}>
@@ -79,13 +67,28 @@ export const ReviewsSection: React.FC = () => {
                   </span>
                 </div>
                 <p className={styles.quote}>&ldquo;{rev.quote}&rdquo;</p>
-                <div className={styles.guestRow}>
-                  <span>
-                    <strong>{rev.guest}</strong> • {rev.handle}
-                  </span>
-                  <span style={{ color: 'var(--text-secondary)' }}>ORDERED: {rev.ordered}</span>
-                </div>
-              </article>
+              </div>
+              <div className={styles.guestRow}>
+                <span>
+                  <strong>{rev.guest}</strong> • {rev.handle}
+                </span>
+                <span style={{ color: 'var(--text-secondary)' }}>ORDERED: {rev.ordered}</span>
+              </div>
+            </article>
+          ))}
+        </div>
+
+        {/* Practical Info & Amenities Strip */}
+        <div className={styles.amenitiesBar}>
+          <div className={styles.amenitiesTitle}>
+            PRACTICAL INFO &amp; AMENITIES • {CAFE_INFO.timings.toUpperCase()}
+          </div>
+          <div className={styles.amenitiesGrid}>
+            {CAFE_INFO.features.map((feat) => (
+              <div key={feat} className={styles.amenityChip}>
+                <Check size={14} color="#2FB37C" />
+                <span>{feat.toUpperCase()}</span>
+              </div>
             ))}
           </div>
         </div>
