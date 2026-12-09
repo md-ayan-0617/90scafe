@@ -1,0 +1,66 @@
+:root {
+  /* =====================================================
+     PRIMARY STATE — PLASTER & INK (DAYLIGHT / HERO)
+     ===================================================== */
+  --bg-plaster: #F2EFE9;
+  --bg-surface: #EAE5DC;
+  --bg-ceiling: #111111;
+  --bg-stage: #0E0E0E;
+  --ink: #181818;
+  --ink-muted: #524E48;
+  --wood-walnut: #6E4730;
+  --wood-dark: #4A2E1E;
+  --leather-saddle: #8B5233;
+  --brick-terracotta: #A64B38;
+  --malgudi-red: #D93829;
+  --acoustic-green: #1E5641;
+  --vinyl-groove: #1A1918;
+  --tungsten-amber: #E59A3C;
+  --cream-spotlight: #EFECE4;
+
+  /* Active Theme Tokens (Default: Daylight Plaster & Ink) */
+  --bg-primary: var(--bg-plaster);
+  --bg-secondary: var(--bg-surface);
+  --bg-card: #FAF8F4;
+  --text-primary: var(--ink);
+  --text-secondary: var(--ink-muted);
+  --border-ink: #141414;
+  --accent-red: var(--malgudi-red);
+  --accent-green: var(--acoustic-green);
+  --accent-wood: var(--wood-walnut);
+  --accent-leather: var(--leather-saddle);
+  --accent-amber: var(--tungsten-amber);
+  --shadow-ink: 4px 4px 0px #141414;
+  --shadow-frame: 0 12px 24px rgba(17, 17, 17, 0.22);
+
+  /* Typography Families */
+  --font-display: 'Anybody', sans-serif;
+  --font-stamp: 'Rubik Mono One', 'Climate Crisis', sans-serif;
+  --font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'Space Mono', monospace;
+  --font-devanagari: 'Noto Sans Devanagari', sans-serif;
+
+  /* Layout Rhythm */
+  --header-height: 64px;
+  --container-max: 1360px;
+  --radius-tile: 2px;
+}
+
+[data-theme='night'] {
+  /* =====================================================
+     SECONDARY STATE — LATE NIGHT TRACK-LIGHT MODE
+     ===================================================== */
+  --bg-primary: #0E0E0E;
+  --bg-secondary: #1A1918;
+  --bg-card: #161514;
+  --text-primary: #EFECE4;
+  --text-secondary: #B5AFA3;
+  --border-ink: #EFECE4;
+  --accent-red: #E64838;
+  --accent-green: #2B7A5C;
+  --accent-wood: #8B5B3E;
+  --accent-leather: #A46441;
+  --accent-amber: #E59A3C;
+  --shadow-ink: 4px 4px 0px #E59A3C;
+  --shadow-frame: 0 14px 32px rgba(0, 0, 0, 0.65);
+}

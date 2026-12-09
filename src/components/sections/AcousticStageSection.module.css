@@ -1,0 +1,200 @@
+.section {
+  position: relative;
+  background-color: #0e0e0e;
+  color: #f2efe9;
+  padding: clamp(4rem, 7vw, 6.5rem) 0;
+  border-bottom: 3px solid #141414;
+  overflow: hidden;
+}
+
+/* Sweeping stage spotlight beams */
+.beamLeft {
+  position: absolute;
+  top: -10%;
+  left: 10%;
+  width: 320px;
+  height: 120%;
+  background: linear-gradient(180deg, rgba(229, 154, 60, 0.22) 0%, transparent 72%);
+  transform: rotate(-14deg);
+  pointer-events: none;
+  filter: blur(8px);
+}
+
+.beamRight {
+  position: absolute;
+  top: -10%;
+  right: 12%;
+  width: 280px;
+  height: 120%;
+  background: linear-gradient(180deg, rgba(30, 86, 65, 0.28) 0%, transparent 75%);
+  transform: rotate(16deg);
+  pointer-events: none;
+  filter: blur(8px);
+}
+
+.grid {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: 0.95fr 1.25fr;
+  gap: clamp(2rem, 4vw, 4rem);
+  align-items: center;
+}
+
+.stageCard {
+  position: relative;
+  border: 2.5px solid #3c3834;
+  background: #161514;
+  padding: 1.5rem 1.5rem 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.stageHeader {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: #e59a3c;
+  letter-spacing: 0.08em;
+  margin-bottom: 1rem;
+}
+
+.guitarBtn {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 0.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  color: inherit;
+}
+
+.guitarSvg {
+  width: min(210px, 55vw);
+  height: auto;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+  filter: drop-shadow(0 14px 20px rgba(0, 0, 0, 0.7));
+}
+
+.guitarBtn:hover .guitarSvg {
+  transform: rotate(-3deg) scale(1.04);
+}
+
+.waveRow {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 5px;
+  height: 36px;
+  margin: 0.75rem 0 1rem;
+}
+
+.waveBar {
+  width: 5px;
+  border-radius: 2px;
+  background: #1e5641;
+  transition: height 0.2s ease, background 0.2s ease;
+}
+
+.waveBarActive {
+  background: #e59a3c;
+  animation: soundBar 0.55s ease-in-out infinite alternate;
+}
+
+@keyframes soundBar {
+  from {
+    height: 8px;
+  }
+  to {
+    height: 34px;
+  }
+}
+
+.woodenPlatform {
+  width: calc(100% + 3rem);
+  margin-left: -1.5rem;
+  margin-right: -1.5rem;
+  padding: 0.85rem 1.5rem;
+  border-top: 3px solid #111111;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.kicker {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: #e59a3c;
+  letter-spacing: 0.1em;
+  margin-bottom: 0.45rem;
+}
+
+.title {
+  font-family: var(--font-display);
+  font-variation-settings: 'wdth' 105, 'wght' 900;
+  font-size: clamp(2rem, 4.2vw, 3.6rem);
+  line-height: 0.95;
+  text-transform: uppercase;
+  margin-bottom: 1rem;
+}
+
+.subtitle {
+  color: #c7c0b4;
+  font-size: 0.96rem;
+  line-height: 1.6;
+  margin-bottom: 1.75rem;
+  max-width: 50ch;
+}
+
+.scheduleList {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.eventRow {
+  border: 2px solid #2e2c29;
+  background: #161514;
+  padding: 1rem 1.15rem;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.eventRow:hover {
+  border-color: var(--malgudi-red);
+  transform: translateX(4px);
+}
+
+.eventTop {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: #e59a3c;
+  margin-bottom: 0.35rem;
+}
+
+.eventTitle {
+  font-family: var(--font-display);
+  font-size: 1.12rem;
+  font-weight: 800;
+  margin-bottom: 0.25rem;
+}
+
+.eventNote {
+  font-size: 0.86rem;
+  color: #b7b0a3;
+}
+
+@media (max-width: 920px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}

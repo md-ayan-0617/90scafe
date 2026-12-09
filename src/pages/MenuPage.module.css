@@ -1,0 +1,224 @@
+.page {
+  padding: clamp(2.5rem, 5vw, 4rem) 0 clamp(4rem, 7vw, 6rem);
+  background: var(--bg-primary);
+  min-height: 85svh;
+  position: relative;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 3px solid var(--border-ink);
+}
+
+.kicker {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--accent-red);
+  letter-spacing: 0.1em;
+  margin-bottom: 0.45rem;
+}
+
+.title {
+  font-family: var(--font-stamp);
+  font-size: clamp(2.1rem, 4.8vw, 4rem);
+  line-height: 1;
+}
+
+.subtitle {
+  font-size: 0.96rem;
+  color: var(--text-secondary);
+  max-width: 44ch;
+  margin-top: 0.6rem;
+}
+
+.stampBox {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+/* GSAP FLIP Category Tabs */
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  margin-bottom: 2rem;
+}
+
+.tabBtn {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  padding: 0.65rem 1.05rem;
+  border: 2.5px solid var(--border-ink);
+  background: var(--bg-card);
+  cursor: pointer;
+  transition: transform 0.15s ease, background 0.2s ease, color 0.2s ease;
+}
+
+.tabBtn:hover {
+  transform: translate(-2px, -2px);
+}
+
+.tabBtnActive {
+  background: var(--malgudi-red);
+  color: #ffffff;
+  border-color: #141414;
+  box-shadow: 3px 3px 0 #141414;
+}
+
+/* Menu Tracklist Rows */
+.listWrap {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  border-top: 3px solid var(--border-ink);
+}
+
+.menuRow {
+  display: grid;
+  grid-template-columns: 95px 1.4fr 1.6fr 120px;
+  align-items: center;
+  gap: 1.25rem;
+  padding: 1.35rem 1rem;
+  border-bottom: 2px solid var(--border-ink);
+  background: var(--bg-card);
+  cursor: pointer;
+  transition:
+    padding 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.25s ease,
+    color 0.25s ease;
+}
+
+/* Effect 5: Hover Expansion + 90deg Track Rotate + Malgudi Red highlight */
+.menuRow:hover {
+  padding-top: 1.85rem;
+  padding-bottom: 1.85rem;
+  background-color: var(--malgudi-red);
+  color: #ffffff;
+}
+
+.trackCol {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  display: inline-block;
+  transform-origin: center left;
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.menuRow:hover .trackCol {
+  transform: rotate(90deg) translateX(-10px);
+}
+
+.dishTitleCol {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.dishName {
+  font-family: var(--font-display);
+  font-variation-settings: 'wdth' 105, 'wght' 900;
+  font-size: clamp(1.15rem, 2vw, 1.55rem);
+  line-height: 1.05;
+}
+
+.tagLine {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.miniTag {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  font-weight: 700;
+  padding: 0.16rem 0.45rem;
+  border: 1.5px solid currentColor;
+}
+
+.veganTag {
+  background: #1e5641;
+  color: #f2efe9;
+  border-color: #141414;
+}
+
+.descCol {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+  transition: color 0.2s ease;
+}
+
+.menuRow:hover .descCol {
+  color: #fff3ef;
+}
+
+.priceCol {
+  text-align: right;
+  font-family: var(--font-mono);
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.prepSub {
+  display: block;
+  font-size: 0.65rem;
+  opacity: 0.75;
+  margin-top: 0.2rem;
+}
+
+/* Floating Polaroid Dish Preview near Cursor */
+.floatingPreview {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 230px;
+  height: 230px;
+  border: 6px solid #141414;
+  background: #faf8f4;
+  box-shadow: 10px 14px 0 rgba(17, 17, 17, 0.55);
+  pointer-events: none;
+  z-index: 80;
+  overflow: hidden;
+  opacity: 0;
+  transform: scale(0.88);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.floatingPreviewVisible {
+  opacity: 1;
+  transform: scale(1);
+}
+
+@media (max-width: 900px) {
+  .menuRow {
+    grid-template-columns: 1fr auto;
+    gap: 0.6rem;
+  }
+  .trackCol {
+    grid-column: 1 / -1;
+  }
+  .menuRow:hover .trackCol {
+    transform: none;
+  }
+  .descCol {
+    grid-column: 1 / -1;
+  }
+  .priceCol {
+    text-align: left;
+  }
+  .floatingPreview {
+    display: none;
+  }
+}

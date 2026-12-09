@@ -1,0 +1,129 @@
+.footer {
+  background-color: #111111;
+  color: #f2efe9;
+  padding-top: 4.5rem;
+  padding-bottom: 2rem;
+  border-top: 4px solid var(--malgudi-red);
+  overflow: hidden;
+  position: relative;
+}
+
+.topGrid {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr 1fr;
+  gap: 2.5rem;
+  padding-bottom: 3.5rem;
+  border-bottom: 1px solid #2b2927;
+}
+
+.label {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  color: var(--tungsten-amber);
+  text-transform: uppercase;
+  margin-bottom: 0.9rem;
+}
+
+.story {
+  font-size: 0.95rem;
+  color: #cfc9bd;
+  max-width: 36ch;
+  line-height: 1.6;
+}
+
+.badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1.15rem;
+}
+
+.miniBadge {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  padding: 0.28rem 0.6rem;
+  border: 1px solid #3c3834;
+  color: #f2efe9;
+}
+
+.linkList {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.linkItem {
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  color: #d8d2c7;
+  transition: color 0.2s ease, transform 0.2s ease;
+  display: inline-block;
+}
+
+.linkItem:hover {
+  color: var(--malgudi-red);
+  transform: translateX(4px);
+}
+
+.infoText {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: #d8d2c7;
+  line-height: 1.65;
+}
+
+.wordmarkWrap {
+  padding: 3rem 0 1.5rem;
+  width: 100%;
+  overflow: hidden;
+}
+
+.giantWordmark {
+  font-family: var(--font-display);
+  font-variation-settings: 'wdth' 75, 'wght' 900;
+  font-size: clamp(2.1rem, 6.2vw, 6.8rem);
+  line-height: 0.92;
+  text-transform: uppercase;
+  text-align: center;
+  letter-spacing: -0.03em;
+  color: #f2efe9;
+  white-space: nowrap;
+  transform-origin: center center;
+  will-change: transform, font-variation-settings;
+}
+
+.giantWordmark span {
+  color: var(--malgudi-red);
+}
+
+.bottomBar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid #262422;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: #9e978b;
+}
+
+@media (max-width: 960px) {
+  .topGrid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 580px) {
+  .topGrid {
+    grid-template-columns: 1fr;
+    gap: 1.8rem;
+  }
+  .giantWordmark {
+    white-space: normal;
+    font-size: 2.3rem;
+  }
+}

@@ -1,0 +1,132 @@
+.section {
+  position: relative;
+  padding: clamp(3.5rem, 6vw, 5.5rem) 0 0;
+  background-color: var(--bg-primary);
+  border-top: 3px solid var(--border-ink);
+  overflow: hidden;
+}
+
+.headerRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.kicker {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  letter-spacing: 0.1em;
+  color: var(--accent-red);
+  font-weight: 700;
+  margin-bottom: 0.45rem;
+}
+
+.title {
+  font-family: var(--font-display);
+  font-variation-settings: 'wdth' 105, 'wght' 900;
+  font-size: clamp(2rem, 4.4vw, 3.8rem);
+  line-height: 0.95;
+  text-transform: uppercase;
+}
+
+.togglePhotoBtn {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 0.65rem 1rem;
+  background: var(--bg-card);
+  border: 2.5px solid var(--border-ink);
+  box-shadow: var(--shadow-ink);
+  cursor: pointer;
+  transition: transform 0.15s ease, background 0.2s ease;
+}
+
+.togglePhotoBtn:hover {
+  transform: translate(-2px, -2px);
+  background: var(--malgudi-red);
+  color: #ffffff;
+}
+
+.muralFrame {
+  position: relative;
+  border: 3px solid var(--border-ink);
+  background: #f2efe9;
+  color: #181818;
+  box-shadow: var(--shadow-ink);
+  overflow: hidden;
+}
+
+.muralSvg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.photoOverlay {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #141414;
+}
+
+.photoImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.photoCaption {
+  position: absolute;
+  bottom: 1rem;
+  left: 1rem;
+  background: rgba(17, 17, 17, 0.9);
+  color: #f2efe9;
+  padding: 0.45rem 0.85rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  border: 1.5px solid #f2efe9;
+}
+
+/* Bench & Quilted Saddle Leather Strip matching the photo bottom */
+.benchRow {
+  margin-top: 0;
+  background: #181818;
+  padding-top: 0.85rem;
+  border-top: 3px solid #141414;
+}
+
+.backrests {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.75rem;
+  padding: 0 1.25rem;
+}
+
+.backrest {
+  height: 28px;
+  border-radius: 16px;
+  background: linear-gradient(180deg, #2b2a29 0%, #141414 100%);
+  border: 2px solid #090909;
+  box-shadow: inset 0 2px 4px rgba(255, 255, 255, 0.12);
+}
+
+.leatherSeat {
+  margin-top: 0.65rem;
+  padding: 1.15rem 0;
+  border-top: 2px solid #141414;
+  border-bottom: 3px solid #141414;
+}
+
+.seatMeta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.06em;
+}

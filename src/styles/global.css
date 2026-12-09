@@ -1,0 +1,223 @@
+@import './tokens.css';
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  overflow-x: hidden;
+  transition: background-color 0.4s ease, color 0.4s ease;
+  line-height: 1.5;
+}
+
+/* Subtle Plaster & Paper Grain Overlay */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.035;
+  background-image: radial-gradient(#181818 0.75px, transparent 0.75px);
+  background-size: 14px 14px;
+}
+
+[data-theme='night'] body::before {
+  opacity: 0.05;
+  background-image: radial-gradient(#efece4 0.75px, transparent 0.75px);
+}
+
+/* Lenis smooth scroll integration */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Typography Utilities */
+.font-display {
+  font-family: var(--font-display);
+  font-variation-settings: 'wdth' 100, 'wght' 800;
+}
+
+.font-stamp {
+  font-family: var(--font-stamp);
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+}
+
+.font-mono {
+  font-family: var(--font-mono);
+}
+
+.font-devanagari {
+  font-family: var(--font-devanagari);
+}
+
+/* Comic / Ink Border & Stamp Badges */
+.ink-box {
+  border: 2.5px solid var(--border-ink);
+  box-shadow: var(--shadow-ink);
+  background-color: var(--bg-card);
+}
+
+.frame-4px {
+  border: 4px solid #141414;
+  box-shadow: var(--shadow-frame);
+}
+
+/* Hand-drawn Malgudi ink line divider */
+.ink-divider {
+  width: 100%;
+  height: 18px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 18' preserveAspectRatio='none'%3E%3Cpath d='M0 9 Q 45 3 90 9 T 180 9 T 270 9 T 360 9 T 450 9 T 540 9 T 630 9 T 720 9 T 810 9 T 900 9 T 990 9 T 1080 9 T 1170 9 L 1200 9' fill='none' stroke='%23181818' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+}
+
+[data-theme='night'] .ink-divider {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 18' preserveAspectRatio='none'%3E%3Cpath d='M0 9 Q 45 3 90 9 T 180 9 T 270 9 T 360 9 T 450 9 T 540 9 T 630 9 T 720 9 T 810 9 T 900 9 T 990 9 T 1080 9 T 1170 9 L 1200 9' fill='none' stroke='%23EFECE4' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E");
+}
+
+.stamp-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.35rem 0.85rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  border: 2px solid var(--border-ink);
+  background: var(--bg-card);
+  color: var(--text-primary);
+}
+
+.stamp-pill--red {
+  background: var(--accent-red);
+  color: #fff;
+  border-color: #141414;
+}
+
+.stamp-pill--green {
+  background: var(--accent-green);
+  color: #f2efe9;
+  border-color: #141414;
+}
+
+/* Walnut Wood Plank Texture */
+.walnut-surface {
+  background-color: var(--wood-walnut);
+  background-image: repeating-linear-gradient(
+    90deg,
+    rgba(0, 0, 0, 0.06) 0px,
+    rgba(0, 0, 0, 0.06) 2px,
+    transparent 2px,
+    transparent 38px
+  ),
+  linear-gradient(180deg, rgba(255, 255, 255, 0.05) 0%, rgba(0, 0, 0, 0.18) 100%);
+  color: #f2efe9;
+}
+
+/* Quilted Cognac Leather Texture */
+.leather-quilted {
+  background-color: var(--accent-leather);
+  background-image:
+    linear-gradient(135deg, rgba(20, 10, 5, 0.16) 25%, transparent 25%),
+    linear-gradient(225deg, rgba(20, 10, 5, 0.16) 25%, transparent 25%),
+    linear-gradient(45deg, rgba(255, 220, 185, 0.08) 25%, transparent 25%),
+    linear-gradient(315deg, rgba(20, 10, 5, 0.12) 25%, transparent 25%);
+  background-position: 16px 0, 16px 0, 0 0, 0 0;
+  background-size: 32px 32px;
+  color: #f2efe9;
+}
+
+/* Exposed Terracotta Brick Edge */
+.brick-edge {
+  background-color: var(--brick-terracotta);
+  background-image:
+    linear-gradient(rgba(235, 225, 210, 0.25) 2px, transparent 2px),
+    linear-gradient(90deg, rgba(235, 225, 210, 0.22) 2px, transparent 2px);
+  background-size: 44px 22px;
+}
+
+/* Container */
+.container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding-inline: clamp(1rem, 3vw, 2.5rem);
+}
+
+/* Accessibility: Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 9px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-ceiling);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--wood-walnut);
+  border: 2px solid var(--bg-ceiling);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--malgudi-red);
+}
