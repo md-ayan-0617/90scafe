@@ -14,15 +14,24 @@ html {
   color: var(--text-primary);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+  max-width: 100vw;
 }
 
 body {
   font-family: var(--font-body);
+  font-size: clamp(0.95rem, 2.2vw, 1.0625rem);
   background-color: var(--bg-primary);
   color: var(--text-primary);
   overflow-x: hidden;
+  max-width: 100vw;
   transition: background-color 0.4s ease, color 0.4s ease;
   line-height: 1.5;
+}
+
+main {
+  overflow-x: hidden;
+  max-width: 100vw;
 }
 
 /* Subtle Plaster & Paper Grain Overlay */
@@ -64,6 +73,11 @@ img,
 svg {
   display: block;
   max-width: 100%;
+}
+
+img {
+  height: auto;
+  object-fit: cover;
 }
 
 button,
@@ -192,7 +206,14 @@ a {
   width: 100%;
   max-width: var(--container-max);
   margin: 0 auto;
-  padding-inline: clamp(1rem, 3vw, 2.5rem);
+  padding-inline: clamp(16px, 3vw, 40px);
+}
+
+/* Disable custom / floating cursor previews on touch & smaller screens */
+@media (hover: none) and (pointer: coarse), (max-width: 1023px) {
+  .desktop-only-cursor {
+    display: none !important;
+  }
 }
 
 /* Accessibility: Reduced Motion */

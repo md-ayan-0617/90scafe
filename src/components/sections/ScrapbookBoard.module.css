@@ -38,6 +38,7 @@
   font-size: 0.74rem;
   font-weight: 700;
   padding: 0.65rem 1rem;
+  min-height: 44px;
   border: 2.5px solid var(--border-ink);
   background: var(--bg-card);
   box-shadow: var(--shadow-ink);
@@ -188,16 +189,40 @@
   box-shadow: 5px 6px 0 #141414;
 }
 
-@media (max-width: 760px) {
+@media (max-width: 1023px) {
+  .resetBtn,
+  .boardHint {
+    display: none;
+  }
   .boardSurface {
-    min-height: 620px;
+    min-height: auto;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+    padding: 1rem;
+    touch-action: auto;
+  }
+  .scrapItem {
+    position: static;
+    cursor: default;
+    display: flex;
+    align-items: stretch;
   }
   .polaroid,
   .cassette,
   .ticket {
-    width: 180px;
+    width: 100%;
+    box-shadow: 4px 4px 0 #141414;
   }
   .stamp {
-    width: 155px;
+    width: 100%;
+    max-width: 210px;
+    margin: auto;
+  }
+}
+
+@media (max-width: 480px) {
+  .boardSurface {
+    grid-template-columns: 1fr;
   }
 }

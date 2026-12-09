@@ -1,6 +1,6 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { NavLink, Link } from 'react-router-dom';
-import { Menu, X, Sun, Moon } from 'lucide-react';
+import { Sun, Moon } from 'lucide-react';
 import { CAFE_INFO } from '../../data/cafeData';
 import { useCafeStore } from '../../store/useCafeStore';
 import styles from './CeilingHeader.module.css';
@@ -11,13 +11,21 @@ export const CeilingHeader: React.FC = () => {
 
   const closeDrawer = () => setDrawerOpen(false);
 
+  useEffect(() => {
+    document.body.style.overflow = drawerOpen ? 'hidden' : '';
+    return () => {
+      document.body.style.overflow = '';
+    };
+  }, [drawerOpen]);
+
   return (
     <header className={styles.header}>
       <div className={`container ${styles.inner}`}>
         <div className={styles.brandGroup}>
           <Link to="/" className={styles.brand} onClick={closeDrawer}>
             <span className={styles.vinylDot} aria-hidden="true" />
-            <span>{CAFE_INFO.shortName}</span>
+            <span className={styles.brandFull}>{CAFE_INFO.shortName}</span>
+            <span className={styles.brandShort}>THE 90&apos;S CAFE</span>
           </Link>
           <span className={styles.openBadge} title={CAFE_INFO.timings}>
             <span className={styles.pulseDot} aria-hidden="true" />
@@ -60,10 +68,12 @@ export const CeilingHeader: React.FC = () => {
             type="button"
             className={styles.themeBtn}
             onClick={toggleNightMode}
-            aria-label={nightMode ? 'Switch to Daylight Plaster Mode' : 'Switch to Late Night Track-Light Mode'}
+            aria-label={
+              nightMode ? 'Switch to Daylight Plaster Mode' : 'Switch to Late Night Track-Light Mode'
+            }
             title={nightMode ? 'Plaster & Ink Daylight' : 'Late Night Track-Light Mode'}
           >
-            {nightMode ? <Sun size={14} color="#E59A3C" /> : <Moon size={14} color="#E59A3C" />}
+            {nightMode ? <Sun size={15} color="#E59A3C" /> : <Moon size={15} color="#E59A3C" />}
             <span className={styles.themeLabel}>
               {nightMode ? 'DAYLIGHT' : 'TRACK-LIGHT'}
             </span>
@@ -73,31 +83,71 @@ export const CeilingHeader: React.FC = () => {
             type="button"
             className={styles.mobileMenuBtn}
             onClick={() => setDrawerOpen((prev) => !prev)}
-            aria-label="Toggle navigation menu"
+            aria-label={drawerOpen ? 'Close navigation menu' : 'Open navigation menu'}
             aria-expanded={drawerOpen}
           >
-            {drawerOpen ? <X size={18} /> : <Menu size={18} />}
+            {drawerOpen ? '[ CLOSE × ]' : '[ MENU + ]'}
           </button>
         </div>
       </div>
 
-      {/* Mobile Nav Drawer */}
-      <div className={`${styles.mobileDrawer} ${drawerOpen ? styles.mobileDrawerOpen : ''}`}>
-        <NavLink to="/" className={styles.navLink} onClick={closeDrawer}>
-          HOME — VINYL WALL
-        </NavLink>
-        <NavLink to="/menu" className={styles.navLink} onClick={closeDrawer}>
-          MENU — PURE VEG & VEGAN
-        </NavLink>
-        <NavLink to="/vibe" className={styles.navLink} onClick={closeDrawer}>
-          VIBE — SCRAPBOOK & STAGE
-        </NavLink>
-        <NavLink to="/contact" className={styles.navLink} onClick={closeDrawer}>
-          CONTACT — SHIVAJI CHOWK
-        </NavLink>
-        <Link to="/reserve" className={styles.reserveBtn} onClick={closeDrawer}>
-          RESERVE TABLE ↗
-        </Link>
+      {/* Full-Screen 100dvh Mobile Navigation Overlay */}
+      <div
+        className={`${styles.mobileOverlay} ${drawerOpen ? styles.mobileOverlayOpen : ''}`}
+        role="dialog"
+        aria-modal={drawerOpen}
+        aria-label="Mobile Navigation"
+      >
+        <div className={styles.mobileNavList}>
+          <NavLink
+            to="/"
+            className={({ isActive }) =>
+              `${styles.mobileNavItem} ${isActive ? styles.mobileNavItemActive : ''}`
+            }
+            onClick={closeDrawer}
+          >
+            <span>01 / VINYL WALL</span>
+            <span>→</span>
+          </NavLink>
+          <NavLink
+            to="/menu"
+            className={({ isActive }) =>
+              `${styles.mobileNavItem} ${isActive ? styles.mobileNavItemActive : ''}`
+            }
+            onClick={closeDrawer}
+          >
+            <span>02 / PURE VEG MENU</span>
+            <span>→</span>
+          </NavLink>
+          <NavLink
+            to="/vibe"
+            className={({ isActive }) =>
+              `${styles.mobileNavItem} ${isActive ? styles.mobileNavItemActive : ''}`
+            }
+            onClick={closeDrawer}
+          >
+            <span>03 / VIBE &amp; 360° TOUR</span>
+            <span>→</span>
+          </NavLink>
+          <NavLink
+            to="/contact"
+            className={({ isActive }) =>
+              `${styles.mobileNavItem} ${isActive ? styles.mobileNavItemActive : ''}`
+            }
+            onClick={closeDrawer}
+          >
+            <span>04 / CONTACT &amp; MAP</span>
+            <span>→</span>
+          </NavLink>
+        </div>
+
+        <div className={styles.mobileFooterMeta}>
+          <div className={styles.mobileHours}>OPEN DAILY • 11 AM – 11 PM</div>
+          <div className={styles.mobileAddress}>{CAFE_INFO.address}</div>
+          <Link to="/reserve" className={styles.mobileReserveCta} onClick={closeDrawer}>
+            [ RESERVE TABLE ↗ ]
+          </Link>
+        </div>
       </div>
 
       {/* Subtle warm track-light cones cast downward */}

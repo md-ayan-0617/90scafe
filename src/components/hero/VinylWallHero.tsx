@@ -30,80 +30,89 @@ export const VinylWallHero: React.FC = () => {
     const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (prefersReduced || !heroRef.current) return;
 
+    const mm = gsap.matchMedia();
+
     const ctx = gsap.context(() => {
       // Stagger entrance of the checkerboard wall tiles
       gsap.from('.js-wall-tile', {
-        scale: 0.88,
+        scale: 0.9,
         opacity: 0,
-        y: 16,
-        duration: 0.65,
-        stagger: { amount: 0.5, from: 'center' },
+        y: 14,
+        duration: 0.55,
+        stagger: { amount: 0.45, from: 'center' },
         ease: 'power3.out',
       });
 
-      // Effect 1: Hero Vinyl Wall Scroll Parallax & Spin
-      gsap.to('.js-vinyl-spin-scroll', {
-        rotation: 360,
-        ease: 'none',
-        scrollTrigger: {
-          trigger: heroRef.current,
-          start: 'top top',
-          end: 'bottom top',
-          scrub: 0.8,
-        },
-      });
-
-      gsap.to(row1Ref.current, {
-        x: -65,
-        ease: 'none',
-        scrollTrigger: {
-          trigger: heroRef.current,
-          start: 'top top',
-          end: 'bottom top',
-          scrub: 0.8,
-        },
-      });
-
-      gsap.to(row2Ref.current, {
-        x: 65,
-        ease: 'none',
-        scrollTrigger: {
-          trigger: heroRef.current,
-          start: 'top top',
-          end: 'bottom top',
-          scrub: 0.8,
-        },
-      });
-
-      gsap.to(row3Ref.current, {
-        x: -50,
-        ease: 'none',
-        scrollTrigger: {
-          trigger: heroRef.current,
-          start: 'top top',
-          end: 'bottom top',
-          scrub: 0.8,
-        },
-      });
-
-      // Variable font wdth scroll morph on Hero Headline
-      if (headlineRef.current) {
-        gsap.to(headlineRef.current, {
-          fontVariationSettings: "'wdth' 125, 'wght' 900",
+      // Desktop-only (1024px+): horizontal parallax rows, pointer tilt & variable font scrub
+      mm.add('(min-width: 1024px)', () => {
+        gsap.to('.js-vinyl-spin-scroll', {
+          rotation: 360,
           ease: 'none',
           scrollTrigger: {
             trigger: heroRef.current,
-            start: '20% top',
+            start: 'top top',
             end: 'bottom top',
-            scrub: 0.6,
+            scrub: 0.8,
           },
         });
-      }
+
+        gsap.to(row1Ref.current, {
+          x: -65,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: heroRef.current,
+            start: 'top top',
+            end: 'bottom top',
+            scrub: 0.8,
+          },
+        });
+
+        gsap.to(row2Ref.current, {
+          x: 65,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: heroRef.current,
+            start: 'top top',
+            end: 'bottom top',
+            scrub: 0.8,
+          },
+        });
+
+        gsap.to(row3Ref.current, {
+          x: -50,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: heroRef.current,
+            start: 'top top',
+            end: 'bottom top',
+            scrub: 0.8,
+          },
+        });
+
+        if (headlineRef.current) {
+          gsap.to(headlineRef.current, {
+            fontVariationSettings: "'wdth' 125, 'wght' 900",
+            ease: 'none',
+            scrollTrigger: {
+              trigger: heroRef.current,
+              start: '20% top',
+              end: 'bottom top',
+              scrub: 0.6,
+            },
+          });
+        }
+      });
     }, heroRef);
 
-    // Interactive cursor tilt on the vinyl wall
+    // Interactive cursor tilt only on fine-pointer desktop (>= 1024px)
     const wallEl = wallRef.current;
-    if (!wallEl) return () => ctx.revert();
+    const isDesktopPointer = window.matchMedia('(hover: hover) and (pointer: fine) and (min-width: 1024px)').matches;
+    if (!wallEl || !isDesktopPointer) {
+      return () => {
+        mm.revert();
+        ctx.revert();
+      };
+    }
 
     const xTo = gsap.quickTo(wallEl, 'x', { duration: 0.5, ease: 'power3.out' });
     const yTo = gsap.quickTo(wallEl, 'y', { duration: 0.5, ease: 'power3.out' });
@@ -128,6 +137,7 @@ export const VinylWallHero: React.FC = () => {
     return () => {
       heroEl.removeEventListener('pointermove', handlePointerMove);
       heroEl.removeEventListener('pointerleave', handlePointerLeave);
+      mm.revert();
       ctx.revert();
     };
   }, []);

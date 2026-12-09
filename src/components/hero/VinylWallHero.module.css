@@ -198,13 +198,15 @@
 .heroTitle {
   font-family: var(--font-display);
   font-variation-settings: 'wdth' 105, 'wght' 900;
-  font-size: clamp(2.6rem, 6.8vw, 6.4rem);
-  line-height: 0.88;
+  font-size: clamp(2.35rem, 8.5vw, 6.4rem);
+  line-height: 0.9;
   letter-spacing: -0.03em;
   text-transform: uppercase;
   color: var(--text-primary);
   transition: font-variation-settings 0.35s ease;
   text-shadow: 0 2px 0 var(--bg-primary);
+  max-width: 100%;
+  word-break: break-word;
 }
 
 .heroTitle:hover {
@@ -255,6 +257,9 @@
   background: #141414;
   color: #f2efe9;
   padding: 0.65rem 1.15rem;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
   border: 2px solid #141414;
   transition: transform 0.15s ease, background 0.2s ease;
 }
@@ -271,6 +276,9 @@
   background: transparent;
   color: var(--text-primary);
   padding: 0.65rem 1.15rem;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
   border: 2px solid var(--border-ink);
   transition: background 0.2s ease, color 0.2s ease;
 }
@@ -316,25 +324,46 @@
   color: #f9d99a;
 }
 
-@media (max-width: 900px) {
-  .tileRow {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
-  .tileFrame:nth-child(n + 5) {
-    display: none;
+@media (max-width: 1023px) {
+  .topMeta,
+  .headlineArea {
+    padding-left: clamp(20px, 4vw, 32px);
   }
   .rowsWrap {
     width: 100%;
     margin-left: 0;
-    padding-inline: 1rem;
+    padding-left: clamp(18px, 4vw, 34px);
+    padding-right: 16px;
+  }
+  .tileRow {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    gap: 0.65rem;
+    padding-bottom: 4px;
+  }
+  .tileRow::-webkit-scrollbar {
+    display: none;
+  }
+  .tileFrame {
+    flex: 0 0 clamp(98px, 24vw, 138px);
+    scroll-snap-align: start;
   }
 }
 
 @media (max-width: 560px) {
   .tileFrame {
-    border-width: 4px;
+    border-width: 3px;
+    flex: 0 0 96px;
   }
-  .heroTitle {
-    font-size: 2.35rem;
+  .heroCtas {
+    width: 100%;
+  }
+  .primaryCta,
+  .secondaryCta {
+    width: 100%;
+    justify-content: center;
   }
 }

@@ -34,7 +34,7 @@
 .title {
   font-family: var(--font-display);
   font-variation-settings: 'wdth' 105, 'wght' 900;
-  font-size: clamp(1.85rem, 3.8vw, 3.2rem);
+  font-size: clamp(2rem, 6vw, 4.2rem);
   line-height: 0.95;
   text-transform: uppercase;
 }
@@ -64,6 +64,7 @@
   font-weight: 700;
   letter-spacing: 0.06em;
   padding: 0.65rem 1rem;
+  min-height: 44px;
   border: 2.5px solid var(--border-ink);
   background: var(--bg-card);
   color: var(--text-primary);
@@ -104,6 +105,7 @@
   font-size: 0.7rem;
   font-weight: 700;
   padding: 0.55rem 0.85rem;
+  min-height: 44px;
   border: 2px solid var(--border-ink);
   background: var(--bg-card);
   color: var(--text-primary);
@@ -118,7 +120,7 @@
 .viewportShell {
   position: relative;
   width: 100%;
-  height: clamp(360px, 58vh, 560px);
+  height: clamp(460px, 72vh, 720px);
   border: 4px solid #141414;
   box-shadow: var(--shadow-ink);
   background: #111111;
@@ -295,11 +297,39 @@
   z-index: 6;
 }
 
-@media (max-width: 920px) {
+@media (max-width: 1023px) {
   .pinStage {
     min-height: auto;
   }
   .viewportShell {
-    height: clamp(320px, 54vh, 440px);
+    height: 65vh;
+    min-height: 360px;
+    max-height: 540px;
+  }
+}
+
+@media (max-width: 600px) {
+  .tabs {
+    width: 100%;
+  }
+  .tabBtn,
+  .modePillBtn {
+    width: 100%;
+    justify-content: center;
+  }
+  .hudOverlay {
+    padding: 0.65rem;
+  }
+  .hudPill,
+  .hintBanner {
+    font-size: 0.58rem;
+    padding: 0.25rem 0.5rem;
+  }
+  .cornerTL,
+  .cornerTR,
+  .cornerBL,
+  .cornerBR {
+    width: 14px;
+    height: 14px;
   }
 }

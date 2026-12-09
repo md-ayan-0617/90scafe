@@ -221,7 +221,7 @@ export const Cafe360Tour: React.FC<Cafe360TourProps> = ({ enablePin = true }) =>
       };
 
       if (enablePin) {
-        mm.add('(min-width: 921px)', () => {
+        mm.add('(min-width: 1024px)', () => {
           ScrollTrigger.create({
             trigger: pinRef.current,
             start: 'top top',
@@ -232,7 +232,7 @@ export const Cafe360Tour: React.FC<Cafe360TourProps> = ({ enablePin = true }) =>
           });
         });
 
-        mm.add('(max-width: 920px)', () => {
+        mm.add('(max-width: 1023px)', () => {
           ScrollTrigger.create({
             trigger: sectionRef.current,
             start: 'top bottom',

@@ -15,31 +15,38 @@ export const StageFooter: React.FC = () => {
     const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (prefersReduced || !footerRef.current || !wordmarkRef.current) return;
 
+    const mm = gsap.matchMedia();
+
     const ctx = gsap.context(() => {
-      // Effect 10: Footer Giant Wordmark Stretch tied to scroll progress
-      gsap.fromTo(
-        wordmarkRef.current,
-        {
-          scaleX: 0.86,
-          fontVariationSettings: "'wdth' 75, 'wght' 800",
-          opacity: 0.65,
-        },
-        {
-          scaleX: 1.03,
-          fontVariationSettings: "'wdth' 125, 'wght' 900",
-          opacity: 1,
-          ease: 'none',
-          scrollTrigger: {
-            trigger: footerRef.current,
-            start: 'top 90%',
-            end: 'bottom bottom',
-            scrub: 0.6,
+      mm.add('(min-width: 1024px)', () => {
+        // Effect 10: Footer Giant Wordmark Stretch tied to scroll progress (Desktop)
+        gsap.fromTo(
+          wordmarkRef.current,
+          {
+            scaleX: 0.86,
+            fontVariationSettings: "'wdth' 75, 'wght' 800",
+            opacity: 0.65,
           },
-        }
-      );
+          {
+            scaleX: 1.03,
+            fontVariationSettings: "'wdth' 125, 'wght' 900",
+            opacity: 1,
+            ease: 'none',
+            scrollTrigger: {
+              trigger: footerRef.current,
+              start: 'top 90%',
+              end: 'bottom bottom',
+              scrub: 0.6,
+            },
+          }
+        );
+      });
     }, footerRef);
 
-    return () => ctx.revert();
+    return () => {
+      mm.revert();
+      ctx.revert();
+    };
   }, []);
 
   return (

@@ -25,7 +25,7 @@ export const PinnedMenuDeck: React.FC = () => {
     const mm = gsap.matchMedia();
 
     const ctx = gsap.context(() => {
-      mm.add('(min-width: 921px)', () => {
+      mm.add('(min-width: 1024px)', () => {
         // Effect 3: Pinned Signature Menu Vinyl Deck
         ScrollTrigger.create({
           trigger: pinRef.current,

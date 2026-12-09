@@ -27,25 +27,31 @@
   align-items: center;
   justify-content: space-between;
   min-height: var(--header-height);
-  gap: 1rem;
+  gap: 0.75rem;
 }
 
 .brandGroup {
   display: flex;
   align-items: center;
-  gap: 0.85rem;
+  gap: 0.75rem;
+  min-width: 0;
 }
 
 .brand {
   display: inline-flex;
   align-items: center;
-  gap: 0.6rem;
+  gap: 0.55rem;
   font-family: var(--font-mono);
-  font-size: 0.8rem;
+  font-size: clamp(0.72rem, 1.8vw, 0.82rem);
   font-weight: 700;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
   white-space: nowrap;
+  min-height: 44px;
+}
+
+.brandShort {
+  display: none;
 }
 
 .vinylDot {
@@ -81,7 +87,7 @@
 .nav {
   display: flex;
   align-items: center;
-  gap: 1.35rem;
+  gap: 1.25rem;
 }
 
 .navLink {
@@ -118,10 +124,14 @@
   text-transform: uppercase;
   background: var(--malgudi-red);
   color: #ffffff;
-  padding: 0.48rem 0.9rem;
+  padding: 0.55rem 0.95rem;
   border: 1.5px solid #f2efe9;
   transition: transform 0.15s ease, background 0.2s ease;
   white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
 }
 
 .reserveBtn:hover {
@@ -132,17 +142,21 @@
 .actions {
   display: flex;
   align-items: center;
-  gap: 0.65rem;
+  gap: 0.5rem;
+  flex-shrink: 0;
 }
 
 .themeBtn {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 0.4rem;
   background: #1d1c1a;
   color: #efece4;
   border: 1px solid #3c3934;
-  padding: 0.42rem 0.7rem;
+  padding: 0.45rem 0.7rem;
+  min-height: 44px;
+  min-width: 44px;
   font-family: var(--font-mono);
   font-size: 0.68rem;
   letter-spacing: 0.05em;
@@ -156,35 +170,118 @@
 
 .mobileMenuBtn {
   display: none;
-  background: transparent;
-  border: 1px solid #3c3934;
+  background: #1d1c1a;
+  border: 1.5px solid #f2efe9;
   color: #f2efe9;
-  padding: 0.42rem;
+  padding: 0.45rem 0.75rem;
+  min-height: 44px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
   cursor: pointer;
+  white-space: nowrap;
 }
 
-.mobileDrawer {
+/* Full-screen 100dvh Mobile Overlay */
+.mobileOverlay {
   display: none;
-  background: #141414;
-  border-top: 1px solid #2a2826;
-  padding: 1rem clamp(1rem, 3vw, 2.5rem) 1.5rem;
+  position: fixed;
+  top: var(--header-height);
+  left: 0;
+  right: 0;
+  height: calc(100dvh - var(--header-height));
+  background: #111111;
+  border-top: 2px solid #2b2926;
+  padding: 1.5rem clamp(16px, 5vw, 32px) 2rem;
+  z-index: 99;
+  overflow-y: auto;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.5rem;
 }
 
-.mobileDrawerOpen {
+.mobileOverlayOpen {
+  display: flex;
+}
+
+.mobileNavList {
   display: flex;
   flex-direction: column;
-  gap: 0.9rem;
+  gap: 0.75rem;
 }
 
-@media (max-width: 1024px) {
+.mobileNavItem {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 52px;
+  padding: 0.75rem 1rem;
+  border: 2px solid #2e2b27;
+  background: #181715;
+  color: #f2efe9;
+  font-family: var(--font-display);
+  font-size: clamp(1.1rem, 4.5vw, 1.45rem);
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.mobileNavItemActive {
+  border-color: var(--malgudi-red);
+  background: #231816;
+}
+
+.mobileFooterMeta {
+  border-top: 1px solid #2e2b27;
+  padding-top: 1.1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.mobileHours {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: #e59a3c;
+  letter-spacing: 0.06em;
+}
+
+.mobileAddress {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: #b7b0a3;
+}
+
+.mobileReserveCta {
+  width: 100%;
+  min-height: 52px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--malgudi-red);
+  color: #ffffff;
+  border: 2px solid #f2efe9;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+@media (max-width: 1023px) {
   .openBadge {
     display: none;
   }
 }
 
-@media (max-width: 860px) {
+@media (max-width: 767px) {
   .nav {
     display: none;
+  }
+  .brandFull {
+    display: none;
+  }
+  .brandShort {
+    display: inline;
   }
   .mobileMenuBtn {
     display: inline-flex;

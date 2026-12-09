@@ -14,6 +14,7 @@ export const MenuPage: React.FC = () => {
   const previewRef = useRef<HTMLDivElement>(null);
   const flipStateRef = useRef<Flip.FlipState | null>(null);
   const [hoveredDish, setHoveredDish] = useState<MenuItem | null>(null);
+  const [expandedDishId, setExpandedDishId] = useState<string | null>(null);
 
   const visibleItems =
     activeCategory === 'ALL TRACKS'
@@ -110,47 +111,64 @@ export const MenuPage: React.FC = () => {
 
         {/* GSAP FLIP Menu List */}
         <div ref={listRef} className={styles.listWrap}>
-          {visibleItems.map((item) => (
-            <article
-              key={item.id}
-              data-flip-id={item.id}
-              className={`js-flip-row ${styles.menuRow}`}
-              onMouseEnter={() => setHoveredDish(item)}
-              onMouseLeave={() => setHoveredDish(null)}
-            >
-              <div className={styles.trackCol}>{item.trackNo}</div>
+          {visibleItems.map((item) => {
+            const isExpanded = expandedDishId === item.id;
+            return (
+              <article
+                key={item.id}
+                data-flip-id={item.id}
+                className={`js-flip-row ${styles.menuRow} ${isExpanded ? styles.menuRowExpanded : ''}`}
+                onMouseEnter={() => setHoveredDish(item)}
+                onMouseLeave={() => setHoveredDish(null)}
+                onClick={() =>
+                  setExpandedDishId((prev) => (prev === item.id ? null : item.id))
+                }
+              >
+                <div className={styles.trackCol}>{item.trackNo}</div>
 
-              <div className={styles.dishTitleCol}>
-                <h2 className={styles.dishName}>{item.name}</h2>
-                <div className={styles.tagLine}>
-                  {item.tags.map((tag) => (
-                    <span
-                      key={tag}
-                      className={`${styles.miniTag} ${
-                        tag.includes('VEGAN') ? styles.veganTag : ''
-                      }`}
-                    >
-                      {tag}
-                    </span>
-                  ))}
+                <div className={styles.dishTitleCol}>
+                  <h2 className={styles.dishName}>{item.name}</h2>
+                  <div className={styles.tagLine}>
+                    {item.tags.map((tag) => (
+                      <span
+                        key={tag}
+                        className={`${styles.miniTag} ${
+                          tag.includes('VEGAN') ? styles.veganTag : ''
+                        }`}
+                      >
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
                 </div>
-              </div>
 
-              <p className={styles.descCol}>{item.description}</p>
+                <p className={styles.descCol}>{item.description}</p>
 
-              <div className={styles.priceCol}>
-                ₹{item.price}
-                <span className={styles.prepSub}>PREP: {item.prepTime}</span>
-              </div>
-            </article>
-          ))}
+                <div className={styles.priceCol}>
+                  ₹{item.price}
+                  <span className={styles.prepSub}>PREP: {item.prepTime}</span>
+                  <span className={styles.tapHint}>
+                    {isExpanded ? 'HIDE PHOTO ▲' : 'TAP PHOTO ▼'}
+                  </span>
+                </div>
+
+                {isExpanded && (
+                  <div className={styles.inlineExpanded}>
+                    <div className={styles.inlinePolaroid}>
+                      <DishVisual item={item} />
+                    </div>
+                  </div>
+                )}
+              </article>
+            );
+          })}
         </div>
       </div>
 
-      {/* Floating Polaroid Preview */}
+      {/* Floating Polaroid Preview (Desktop Fine Pointer Only) */}
       <div
         ref={previewRef}
-        className={`${styles.floatingPreview} ${
+        className={`desktop-only-cursor ${styles.floatingPreview} ${
           hoveredDish ? styles.floatingPreviewVisible : ''
         }`}
         aria-hidden="true"

@@ -41,25 +41,38 @@ export const ScrapbookBoard: React.FC = () => {
 
   useEffect(() => {
     if (!boardRef.current) return;
-    applyInitialPositions(false);
+
+    const mm = gsap.matchMedia();
 
     const ctx = gsap.context(() => {
-      draggablesRef.current = Draggable.create('.js-scrap-item', {
-        bounds: boardRef.current,
-        inertia: false,
-        edgeResistance: 0.72,
-        zIndexBoost: true,
-        onPress() {
-          gsap.to(this.target, { scale: 1.04, duration: 0.15 });
-        },
-        onRelease() {
-          gsap.to(this.target, { scale: 1, duration: 0.2 });
-        },
+      mm.add('(min-width: 1024px)', () => {
+        applyInitialPositions(false);
+        draggablesRef.current = Draggable.create('.js-scrap-item', {
+          bounds: boardRef.current,
+          inertia: false,
+          edgeResistance: 0.72,
+          zIndexBoost: true,
+          onPress() {
+            gsap.to(this.target, { scale: 1.04, duration: 0.15 });
+          },
+          onRelease() {
+            gsap.to(this.target, { scale: 1, duration: 0.2 });
+          },
+        });
+
+        return () => {
+          draggablesRef.current.forEach((d) => d.kill());
+          draggablesRef.current = [];
+        };
+      });
+
+      mm.add('(max-width: 1023px)', () => {
+        gsap.set('.js-scrap-item', { clearProps: 'transform,x,y,rotation,zIndex' });
       });
     }, boardRef);
 
     return () => {
-      draggablesRef.current.forEach((d) => d.kill());
+      mm.revert();
       ctx.revert();
     };
   }, []);

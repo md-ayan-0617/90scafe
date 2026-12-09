@@ -64,6 +64,7 @@
 .trackBtn {
   text-align: left;
   padding: 0.7rem 0.85rem;
+  min-height: 44px;
   border: 2px solid var(--border-ink);
   background: var(--bg-card);
   cursor: pointer;
@@ -162,7 +163,7 @@
   text-underline-offset: 4px;
 }
 
-@media (max-width: 920px) {
+@media (max-width: 1023px) {
   .pinWrapper {
     min-height: auto;
   }
